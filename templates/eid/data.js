@@ -1,16 +1,36 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
+// Eid: pull down the Eid banner -> eat the kahk, each bite a wish -> shake the eidiya envelope.
+// English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
-  lang: "ar", dir: "rtl", title: "عيد مبارك 🌙", music: "",
-  stages: [
-    { type:"intro", emoji:"🎉", title:"عيد سعيد يا ياسمين", text:"العيدية مستنياكي بس لازم تعدّي 6 تحديات الأول!", next:"هاتي العيدية" },
-    { type:"quiz", q:"إيه أحلى حاجة في العيد؟", options:["العيدية طبعاً","الكحك والبسكويت","لمّة العيلة","هدوم العيد"], right:"إجابة العيد الصح!" },
-    { type:"tap", q:"طيّري البلالين! المسيها 5 مرات", emoji:"🎈", count:5, msg:"البلالين طارت 🎉" },
-    { type:"memory", q:"لاقي الأزواج", emojis:["🌙","🎁","🎈","🍪","🧁","🎡"] },
-    { type:"words", q:"رتّبي التهنئة", words:["كل","سنة","وإنتي","طيبة","بخير","وسعادة"], msg:"وإنتي طيبة يا قمر! 🌙" },
-    { type:"code", q:"الكود السري: يوم العيد كام في الشهر؟", hint:"أول يوم من شوال", answer:"1", wrong:"قرّبي، فكّري في أول يوم", msg:"أول يوم العيد! 🔓" },
-    { type:"choice", q:"نعمل لمّة العيلة الليلة؟", yes:"طبعاً! 🥳", no:"مش فاضية", yesMsg:"تمام! الكل جاي 🎊", noMsg:"طيب فكّري تاني 😉", dodges:4 },
-    { type:"photos", title:"ذكريات العيد", items:[{emoji:"🕌",cap:"صلاة العيد"},{emoji:"🍪",cap:"كحك ماما"},{emoji:"🎡",cap:"الملاهي"},{emoji:"📸",cap:"صورة العيلة"}] },
-    { type:"scratch", q:"اكشطي كارت العيدية", text:"عيديتك 500 جنيه 💸" },
-    { type:"gift", title:"عيديتك جاهزة", hint:"المسي الهدية", revealTitle:"عيد سعيد!", reveal:"العيدية في الشنطة اللي جنب الباب. وكل سنة وإنتي طيبة! 💸🌙", replay:"العبي من الأول" }
-  ]
+  lang: "ar", dir: "rtl",
+  title: "عيد سعيد 🎉",
+  sounds: true,                    // soft effects: banner, crunch, coins (no music). false = silent
+  audio: "",                       // optional: "track.mp3" in this folder
+
+  to: "ياسمين",
+  banner: "عيد سعيد",
+  greeting: "كل سنة وإنتي طيبة يا ياسمين",
+
+  // the kahk plate: each cookie hides a wish
+  kahk: [
+    "عيد مليان ضحك ولمّة",
+    "سنة كلها فرح وراحة بال",
+    "ربنا يحققلك كل اللي في بالك",
+    "تفضلي منوّرة البيت",
+    "وكحكة كمان عشان العيد ميكملش من غيرها 😋",
+    "يتقبّل منك صيامك وقيامك"
+  ],
+
+  eidiya: {
+    amount: 500,                   // the counter climbs to this number
+    currency: "جنيه",
+    note: "عيديتك وصلت! اشتري بيها حاجة تفرّحك 💸"
+  },
+
+  gathering: {                     // optional: leave whatsapp "" to hide the reply button
+    text: "ومستنيينك على غدا العيد عند تيتا، تاني يوم الساعة ٢",
+    whatsapp: "201000000000",
+    message: "جاية غدا العيد 🎉 - {name}"
+  },
+  from: "خالو أحمد"
 };

@@ -1,16 +1,31 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
+// Ramadan: light the fanous -> fire the iftar cannon at maghrib -> the iftar invitation.
+// English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
-  lang: "ar", dir: "rtl", title: "رمضان كريم 🌙", music: "",
-  stages: [
-    { type:"intro", emoji:"🌙", title:"رمضان كريم يا أحمد", text:"فانوس وألغاز ودعوة إفطار مستنياك. جاهز؟", next:"يلا نبدأ" },
-    { type:"countdown", title:"فاضل على رمضان", text:"أول يوم بإذن الله", date:"2027-02-08T00:00:00" },
-    { type:"tap", q:"نوّر الفانوس! المسه 3 مرات", emoji:"🏮", count:3, msg:"الفانوس نوّر 🌟" },
-    { type:"quiz", q:"إيه أحلى حاجة في رمضان؟", options:["الفطار مع العيلة","التراويح","المسلسلات","السحور والقمر"], right:"رمضان كله حلو بوجودك!" },
-    { type:"memory", q:"لاقي الأزواج الرمضانية", emojis:["🌙","🏮","🕌","📿","🥤","🍽️"] },
-    { type:"code", q:"الكود السري: عدد أيام رمضان", hint:"يا 29 يا 30، جرّب", answer:["29","30"], msg:"صح! الباب اتفتح 🔓" },
-    { type:"words", q:"رتّب الدعاء", words:["اللهم","بلّغنا","رمضان","وأعنّا","على","صيامه","وقيامه"], msg:"اللهم آمين 🤲" },
-    { type:"envelopes", title:"مظاريف رمضانية", sub:"افتحها كلها", items:[{label:"افتح وقت الفطار",text:"الأكل بيبقى أحلى لما نكون سوا. ❤️"},{label:"افتح قبل السحور",text:"دعوة صغيرة: ربنا يتقبل منك ويرزقك راحة البال."},{label:"افتح لما تتعب",text:"الأجر على قد المشقة. كمّل، ربنا معاك. 🌙"}] },
-    { type:"letter", title:"رسالة رمضانية", text:"كل سنة وإنت أقرب لربنا وأقرب لقلوبنا. يارب يكون رمضان ده أجمل رمضان عدّى عليك، مليان طاعة وفرحة ولمّة.", sign:"— من اللي بيحبك" },
-    { type:"gift", title:"عزومة الإفطار", hint:"المس الهدية", revealTitle:"إنت معزوم!", reveal:"عزومة إفطار يوم الجمعة الأولى عندنا. الأكل جاهز والفانوس منوّر. 🍽️", replay:"العب من الأول" }
-  ]
+  lang: "ar", dir: "rtl",
+  title: "رمضان كريم 🌙",
+  sounds: true,                    // soft effects: lantern chime, the iftar cannon (no music). false = silent
+  audio: "",                       // optional: "track.mp3" in this folder (e.g. a recorded ibtihal)
+
+  to: "أحمد",
+  greeting: "رمضان كريم",
+  wish: "أعاده الله علينا وعليك بالخير واليُمن والبركات",
+
+  cannonLine: "الشمس قرّبت تغيب.. اضرب مدفع الإفطار",
+  iftarTitle: "مدفع الإفطار.. اضرب!",
+  table: ["🌴 تمر", "🥛 لبن", "🍲 شوربة", "🥟 سمبوسك", "🍮 كنافة"],
+  duaa: "ذهب الظمأ، وابتلّت العروق، وثبت الأجر إن شاء الله",
+
+  invite: {
+    title: "إنت معزوم على الفطار",
+    dateText: "أول جمعة في رمضان",
+    date: "2027-02-12T17:45:00",   // for the countdown (maghrib time)
+    place: "عندنا في البيت، المعادي",
+    map: "https://maps.google.com/?q=Maadi+Cairo"
+  },
+  rsvp: {
+    whatsapp: "201000000000",      // country code without +. Leave "" to hide the reply button.
+    message: "جاي الفطار إن شاء الله 🌙 - {name}"
+  },
+  from: "عيلة حسن"
 };

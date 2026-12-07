@@ -1,16 +1,35 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
+// Anniversary: a counter of every second together -> a constellation of memories that becomes a heart -> a letter -> a sky lantern.
+// English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
-  lang: "ar", dir: "rtl", title: "ذكرى حبنا 💞", music: "",
-  stages: [
-    { type:"intro", emoji:"💞", title:"3 سنين حب يا هدى", text:"رحلة صغيرة في أحلى سنين عمري. جاهزة؟", next:"يلا نفتكر" },
-    { type:"timeline", title:"حكايتنا", items:[{t:"2023",x:"أول مرة شفتك فيها، وعرفت إن حياتي هتتغير."},{t:"2024",x:"سنة الضحك والسفر والخناقات اللي بتنتهي بضحك."},{t:"2025",x:"السنة اللي عرفت فيها إنك بيتي."},{t:"2026",x:"ولسه الحكاية بتبدأ."}] },
-    { type:"quiz", q:"فين كان أول موعد لينا؟", options:["كافيه على النيل","السينما","مطعم صغير في الزمالك","الجامعة"], correct:2, right:"فاكرة كل التفاصيل! ❤️", wrong:"لأ يا هدى، فكّري 😄" },
-    { type:"memory", q:"لاقي الأزواج", emojis:["❤️","🌹","🍫","🎧","☕","✈️"] },
-    { type:"code", q:"الكود السري: تاريخ أول لقاء (اليوم بس)", hint:"في شهر مارس", answer:"14", msg:"فاكرة اليوم! 🔓" },
-    { type:"words", q:"رتّبي الجملة", words:["كل","سنة","وإنتي","حبّي","وبيتي","وأماني"], msg:"بالظبط ❤️" },
-    { type:"photos", title:"لقطات من حكايتنا", items:[{emoji:"🌅",cap:"غروب الساحل"},{emoji:"🍕",cap:"ليلة البيتزا"},{emoji:"🎡",cap:"الملاهي"},{emoji:"📸",cap:"أول صورة"}] },
-    { type:"envelopes", title:"افتحيها لما...", items:[{label:"افتحي لما تفتقديني",text:"أنا أقرب مما تتخيلي، وبفكر فيكي دلوقتي."},{label:"افتحي لما تزعلي",text:"أنا معاكي حتى لو كنت غلطان. ❤️"},{label:"افتحي لما تفرحي",text:"عايز أكون أول واحد يفرح معاكي."}] },
-    { type:"letter", title:"جواب الذكرى", text:"يا هدى، 3 سنين وأنا كل يوم بحبك أكتر. شكراً إنك صبرتي وفرحتي وكبرتي معايا. ولسه قدامنا عمر كله.", sign:"— حبيبك" },
-    { type:"gift", title:"هديتنا", hint:"المسي الهدية", revealTitle:"سفرية لاتنين", reveal:"3 أيام في دهب، الحجز جاهز باسمنا ✈️🌊", replay:"العبي من الأول" }
-  ]
+  lang: "ar", dir: "rtl",
+  title: "ذكرى حبنا ✨",
+  sounds: true,                    // soft chimes on the stars, a whoosh for the lantern (no music). false = silent
+  audio: "",                       // optional: "track.mp3" in this folder
+
+  her: "ليلى",
+  him: "مازن",
+  since: "2021-03-14T19:30:00",    // the day it all started: the counter runs from here
+  sinceText: "من ١٤ مارس ٢٠٢١",
+  counterLine: "ولسه بنعدّ.. ومش ناويين نبطّل",
+
+  // one star per memory. Tap them in any order: when they are all lit they draw a heart
+  memories: [
+    { when: "٢٠٢١", text: "أول قهوة، واتكلمنا لحد ما المكان قفل" },
+    { when: "٢٠٢٢", text: "أول خناقة، وأول مرة نعرف نصالح بعض" },
+    { when: "٢٠٢٣", text: "سفرية سيوة والنجوم اللي كانت كأنها قريبة" },
+    { when: "٢٠٢٤", text: "يوم ما قلتيلي \"أنا مطمّنة معاك\"" },
+    { when: "٢٠٢٥", text: "بيتنا الأول، والكراتين اللي فضلت شهرين" },
+    { when: "٢٠٢٦", text: "كل يوم عادي معاكي بقى ذكرى" }
+  ],
+
+  years: "٥ سنين",
+  letter: "خمس سنين وأنا بختارك كل يوم من جديد. في كل نسخة من حياتي كنت هلاقيكي، وفي كل مرة كنت هقول أيوه. شكراً إنك نوري لما الدنيا بتضلّم.",
+  sign: "مازن",
+
+  lantern: "وعد: هفضل جنبك في كل سنة جاية",
+  gift: {
+    title: "ولسه الليلة مخلصتش",
+    text: "عشا على السطوح تحت النجوم، الخميس الساعة ٨ 🌙"
+  }
 };

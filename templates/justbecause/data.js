@@ -1,16 +1,42 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
+// Just because: a sticky note to peel -> a jar of reasons -> a photo wall -> a coupon to tear off.
+// Photos: put them in this folder and write photo:"photo1.jpg". Leave photo empty to show the emoji.
+// English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
-  lang: "ar", dir: "rtl", title: "من غير مناسبة 💗", music: "",
-  stages: [
-    { type:"intro", emoji:"💗", title:"مفيش مناسبة", text:"بس حبيت أفرّحك النهارده. جاهزة لمفاجأة صغيرة؟", next:"يلا" },
-    { type:"quiz", q:"إيه أكتر حاجة بتحبيها فينا؟", options:["الضحك","السفر سوا","القعدات الهادية","إني بسمعك"], right:"وأنا بحب فيكي كل ده! 💗" },
-    { type:"tap", q:"اجمعي الحب! المسي القلب 7 مرات", emoji:"❤️", count:7, msg:"قلبك مليان حب ❤️" },
-    { type:"envelopes", title:"ليه بحبك؟", sub:"افتحي كل المظاريف", items:[{label:"السبب الأول",text:"عشان بتضحكيني في أسوأ الأيام."},{label:"السبب التاني",text:"عشان بتفتكري أصغر التفاصيل."},{label:"السبب التالت",text:"عشان معاكي بحس إني في بيتي."},{label:"السبب الرابع",text:"عشان إنتي إنتي، من غير ما تحاولي."}] },
-    { type:"memory", q:"لاقي الأزواج", emojis:["❤️","🌹","🍫","🎧","☕","🌙"] },
-    { type:"words", q:"رتّبي الجملة", words:["إنتي","أحلى","صدفة","حصلت","لي"], msg:"وإنتي أحلى حاجة ❤️" },
-    { type:"scratch", q:"اكشطي وشوفي", text:"بحبك أكتر من إمبارح، وأقل من بكرة ✨" },
-    { type:"photos", title:"لحظات حلوة", items:[{emoji:"🌅",cap:"قعدة الغروب"},{emoji:"🍕",cap:"ليلة الأكل"},{emoji:"🎡",cap:"يوم الملاهي"},{emoji:"📸",cap:"صورة مش هننساها"}] },
-    { type:"letter", title:"كلمتين", text:"مش محتاج مناسبة عشان أقولك إنك مهمة عندي. شكراً إنك موجودة، وإنك بتخلّي الأيام العادية مميزة.", sign:"— اللي بيحبك" },
-    { type:"gift", title:"مفاجأة النهارده", hint:"المسي الهدية", revealTitle:"عشا على حسابي", reveal:"النهارده في مكانك المفضل، الساعة 8. إنتي بس البسي حلو! 🍽️", replay:"العبي من الأول" }
-  ]
+  lang: "ar", dir: "rtl",
+  title: "من غير مناسبة 💛",
+  sounds: true,                    // soft effects: peel, pop, paper, tear (no music). false = silent
+  audio: "",                       // optional: "track.mp3" in this folder
+
+  to: "نور",
+  from: "يوسف",
+  note: "افتحيني 💛",
+  hello: "مفيش مناسبة.. بس كان لازم أقولك كام حاجة",
+
+  // the jar: one reason per tap, in random order
+  reasons: [
+    "ضحكتك لما بتحاولي ما تضحكيش",
+    "إنك بتفتكري أصغر تفاصيلي",
+    "صوتك الصبح وإنتي لسه صاحية",
+    "إنك بتعملي شاي ليا من غير ما أطلب",
+    "صبرك عليّا وأنا قافش",
+    "إنك بتحوّلي أي يوم عادي لذكرى",
+    "رسايلك الطويلة اللي بتبدأ بـ \"بص بقى\"",
+    "إنك بتصدّقي فيا أكتر ما أنا مصدّق في نفسي",
+    "رقصتك العبيطة في المطبخ",
+    "إنك بيتي"
+  ],
+
+  photos: [
+    { photo: "", emoji: "🎡", caption: "يوم الملاهي" },
+    { photo: "", emoji: "🍦", caption: "آيس كريم في الشتا" },
+    { photo: "", emoji: "🌅", caption: "غروب دهب" },
+    { photo: "", emoji: "🐱", caption: "القطة اللي اتبنتنا" }
+  ],
+
+  coupon: {
+    title: "كوبون حضن مجاني",
+    text: "صالح في أي وقت، من غير تاريخ انتهاء، ويتجدّد تلقائياً 🤗",
+    stamp: "مقبول"
+  }
 };

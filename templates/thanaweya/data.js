@@ -1,16 +1,34 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
+// Thanaweya results: scratch the result slip -> the future name badge flips -> sticky-note wishes and the reward.
+// English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
-  lang: "ar", dir: "rtl", title: "مبروك النجاح يا آدم 🎉", music: "",
-  stages: [
-    { type:"intro", emoji:"🏆", title:"مبروك يا آدم!", text:"سنة كاملة تعب وسهر. وآخرها نتيجة هتفرّح الكل.", next:"عايز أشوف النتيجة" },
-    { type:"quiz", q:"إيه أصعب مادة في السنة؟", options:["الفيزياء","الكيمياء","اللغة العربية","كلها 😅"], right:"وعدّيتها كلها بشطارة!" },
-    { type:"tap", q:"قوّي نفسك! المس الكتب 5 مرات", emoji:"📚", count:5, msg:"اتشحنت طاقة! 💪" },
-    { type:"memory", q:"لاقي الأزواج", emojis:["📚","✏️","🧮","☕","🌙","🏆"] },
-    { type:"code", q:"الكود السري: رقم جلوسك (آخر رقمين)", hint:"آخر رقمين من رقم الجلوس", answer:"47", msg:"الباب اتفتح! 🔓" },
-    { type:"words", q:"رتّب الجملة", words:["تعب","السنة","كله","راح","بسلامة"], msg:"الحمد لله 🤍" },
-    { type:"timeline", title:"سنتك", items:[{t:"سبتمبر",x:"بداية السنة، والحماس في السما."},{t:"يناير",x:"السهر والقهوة ومراجعات الليل."},{t:"يونيو",x:"أيام الامتحانات وقلوبنا معاك."}] },
-    { type:"scratch", q:"اكشط نتيجتك", text:"مجموعك 98.5% 🎉 كلية الطب" },
-    { type:"wishes", title:"دعوات الأهل", items:[{from:"ماما",text:"كنت بدعيلك كل ليلة. الحمد لله."},{from:"بابا",text:"فخور بيك يا بطل."}] },
-    { type:"gift", title:"مكافأتك", hint:"المس الهدية", revealTitle:"رحلة الصيف", reveal:"أسبوع في الساحل على حسابنا، بعد سنة التعب دي. 🏖️", replay:"العب من الأول" }
-  ]
+  lang: "ar", dir: "rtl",
+  title: "مبروك النجاح يا آدم 🎉",
+  sounds: true,                    // soft effects: scratch, counter ticks, stamp (no music). false = silent
+  audio: "",                       // optional: "track.mp3" in this folder
+
+  name: "آدم محمود",
+  intro: "النتيجة ظهرت.. نفس عميق 😮‍💨",
+  seat: "١٢٣٤٥٦",                  // seat number shown on the slip
+  branch: "علمي علوم",
+  percent: 98.5,                   // the counter climbs to this
+  score: "٤٠٣٫٨ من ٤١٠",
+  stamp: "ناجح بتفوق",
+
+  future: {                        // the badge that flips over
+    hint: "المس الكارنيه.. شوف هتبقى إيه",
+    faculty: "كلية الطب، جامعة عين شمس",
+    badge: "د. آدم محمود",
+    role: "طبيب المستقبل",
+    line: "السهر طلع له طعم يا دكتور 🩺"
+  },
+
+  wishes: [
+    { from: "ماما", text: "كنت بدعيلك كل ليلة. الحمد لله 🤍" },
+    { from: "بابا", text: "رفعت راسنا يا بطل" },
+    { from: "مريم أختك", text: "أخيراً البيت هيهدى ونقدر نتفرج على التلفزيون 😂" },
+    { from: "تيتا", text: "ربنا يحميك ويكمّلك بخير" }
+  ],
+  reward: { title: "مكافأتك 🏖️", text: "أسبوع في الساحل على حسابنا، بعد سنة التعب دي" },
+  from: "بيتك كله"
 };

@@ -29,12 +29,23 @@ section{padding:84px 0}
 .logo{font-family:var(--display);font-weight:700;font-size:1.7rem;text-decoration:none;display:flex;align-items:center;gap:8px;line-height:1}
 .mark{color:var(--gold);font-size:1.1rem}
 .nav{display:flex;align-items:center;gap:20px}
-.nav a{text-decoration:none;color:var(--muted);font-size:.98rem;transition:color .2s}
-.nav a:hover{color:var(--ink)}
-.nav .pill{color:var(--on);background:linear-gradient(120deg,var(--gold),var(--rose));padding:6px 18px;border-radius:999px;font-weight:600}
-.nav .pill:hover{color:var(--on);filter:brightness(1.1)}
-.lang{font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
-.lang:hover{border-color:var(--gold)}
+.nav a{position:relative;text-decoration:none;color:var(--muted);font-size:.98rem;transition:color .2s;-webkit-tap-highlight-color:transparent}
+/* underline: grows on hover, stays on the section that is on screen */
+.nav a:not(.pill)::after{content:"";position:absolute;inset-inline:0;bottom:-3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--rose));
+  transform:scaleX(0);transition:transform .25s ease}
+.nav a.on{color:var(--ink)}
+.nav a.on::after{transform:scaleX(1)}
+.nav .pill{color:var(--on);background:linear-gradient(120deg,var(--gold),var(--rose));padding:6px 18px;border-radius:999px;font-weight:600;transition:filter .2s,box-shadow .2s}
+.nav .pill.on{color:var(--on);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--gold)}
+.lang{font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;transition:border-color .2s;-webkit-tap-highlight-color:transparent}
+.nav a:active,.lang:active{opacity:.75}
+/* hover only on devices that really hover, so a tap on a phone does not leave it stuck */
+@media (hover:hover){
+  .nav a:hover{color:var(--ink)}
+  .nav a:not(.pill):hover::after{transform:scaleX(1)}
+  .nav .pill:hover{color:var(--on);filter:brightness(1.1)}
+  .lang:hover{border-color:var(--gold)}
+}
 @media(max-width:760px){.nav a:not(.pill){display:none}.nav{gap:10px}}
 
 /* buttons */

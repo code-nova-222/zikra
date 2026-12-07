@@ -1,20 +1,33 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
-// Add, remove or reorder stages freely. Photos: use { src:"photo1.jpg", cap:"..." }.
+// Birthday: a dark room and a light switch -> SURPRISE -> blow out the candles -> pop the wish balloons -> pull the gift ribbon.
+// English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
   lang: "ar", dir: "rtl",
   title: "عيد ميلاد سارة 🎂",
-  music: "",   // optional: "song.mp3" placed in this folder
-  stages: [
-    { type:"intro", emoji:"🎂", title:"كل سنة وإنتي طيبة يا سارة", text:"في 10 تحديات صغيرة بينك وبين هديتك. جاهزة؟", next:"يلا نبدأ" },
-    { type:"quiz", q:"إيه أحلى حاجة في عيد ميلادك؟", options:["التورتة طبعاً","الهدايا","اللمّة","إني أكبر سنة 😅"], right:"إجابة حلوة زيك!" },
-    { type:"tap", q:"البالونة محتاجة نفخ! المسيها 5 مرات", emoji:"🎈", count:5, msg:"البالونة طارت للسما 🎉" },
-    { type:"memory", q:"لاقي الأزواج المتشابهة", emojis:["🎂","🎁","🎈","🎶","✈️","📸"] },
-    { type:"code", q:"الكود السري: السنة اللي اتقابلنا فيها", hint:"السنة اللي حصلت فيها أول رحلة لينا", answer:"2019", msg:"الباب اتفتح 🔓" },
-    { type:"words", q:"رتّبي الكلمات تطلع جملة", words:["كل","سنة","وإنتي","أحلى","حاجة","في","حياتنا"], msg:"بالظبط! ❤️" },
-    { type:"scratch", q:"اكشطي الكارت وشوفي", text:"إنتي مش سنة أكبر.. إنتي سنة أجمل ✨" },
-    { type:"photos", title:"ذكرياتنا", items:[{emoji:"🌅",cap:"غروب الساحل"},{emoji:"🍕",cap:"ليلة البيتزا اللي ملهاش تاني"},{emoji:"🎡",cap:"يوم الملاهي وإنتي بتصرخي"},{emoji:"📸",cap:"أول صورة سوا"}] },
-    { type:"letter", title:"جواب صغير", text:"يا سارة، السنة دي كانت أحلى لأنك فيها. شكراً إنك بتضحكيني في أسوأ الأيام، وإنك بتفتكري أصغر التفاصيل. اتمنيلك سنة كلها خير وضحك وسفر وأحلام بتتحقق.", sign:"— من اللي بيحبك" },
-    { type:"candle", q:"اتمني أمنية وانفخي الشمعة", msg:"أمنيتك في السكة 🕯️" },
-    { type:"gift", title:"هديتك جاهزة", hint:"المسي الهدية", revealTitle:"هديتك هي...", reveal:"عشاء في مكانك المفضل يوم الجمعة 🍽️ والحجز باسمك!", replay:"العبي من الأول" }
-  ]
+  sounds: true,                    // effects: switch, party popper, puffs, balloon pops (no music). false = silent
+  audio: "",                       // optional: "track.mp3" in this folder, starts when the lights come on
+
+  name: "سارة",
+  age: 27,                         // shown as number candles on the cake
+  dark: "مين اللي طفّى النور؟ 🤫",
+  surprise: "سربرايز!",
+  wish: "كل سنة وإنتي طيبة يا سارة",
+
+  cakeLine: "اتمني أمنية الأول.. وبعدين انفخي الشمع",
+  wishDone: "أمنيتك في السكة ✨",
+
+  // one balloon per wish: tap to pop and read
+  balloons: [
+    { from: "ماما", text: "ربنا يخليكي ليا وتفضلي ضحكة البيت 🤍" },
+    { from: "مريم", text: "سنة كلها سفر وضحك وقعدات للفجر!" },
+    { from: "أحمد", text: "كل سنة وإنتي أجمل وأقرب لأحلامك" },
+    { from: "تيتا", text: "يا رب يفرّح قلبك زي ما بتفرّحينا" },
+    { from: "الشلة", text: "متنسيش إنك عازمانا 😂🎉" }
+  ],
+
+  gift: {
+    title: "هديتك!",
+    text: "عشا في مكانك المفضل يوم الجمعة 🍽️ والحجز باسمك"
+  },
+  from: "بحبك، أحمد"
 };

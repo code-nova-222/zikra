@@ -1,19 +1,35 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
+// Graduation: toss the cap -> the diploma unrolls -> the yearbook page of wishes -> the next chapter.
+// English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
   lang: "ar", dir: "rtl",
   title: "مبروك التخرج يا عمر 🎓",
-  music: "",
-  stages: [
-    { type:"intro", emoji:"🎓", title:"مبروك يا دكتور!", text:"خمس سنين تعب، وآخرها 10 خطوات حلوة بينك وبين مفاجأتك.", next:"يلا" },
-    { type:"quiz", q:"كام سنة قضيت في الكلية؟", options:["4 سنين","5 سنين","6 سنين","حاسس إنها 20 😅"], correct:1, right:"5 سنين من الكفاح!", wrong:"قرّب.. عُدّ تاني" },
-    { type:"tap", q:"ارمي الطاقية في الهوا! المسها 3 مرات", emoji:"🎓", count:3, msg:"مبروووك! 🎉" },
-    { type:"timeline", title:"رحلتك", items:[{t:"السنة الأولى",x:"تهت في المبنى ولقيت أحلى أصحاب."},{t:"السنة الثالثة",x:"سهر، وقهوة باردة، وأول مشروع حقيقي."},{t:"السنة الخامسة",x:"مشروع التخرج نجح بنسبة 100%."}] },
-    { type:"memory", q:"لاقي الأزواج", emojis:["🎓","📚","☕","💻","🧪","🏆"] },
-    { type:"code", q:"الكود السري: رقم القاعة اللي اتناقشت فيها", hint:"3 أرقام، أولهم 2", answer:"201", msg:"القاعة 201، وبداية جديدة 🔓" },
-    { type:"words", q:"رتّب الكلمات", words:["اتخرجنا","وبدأت","الحكاية","الحقيقية"], msg:"بالظبط! 🚀" },
-    { type:"scratch", q:"اكشط وشوف تقديرك", text:"امتياز مع مرتبة الشرف 🏆" },
-    { type:"wishes", title:"كلمة شكر", items:[{from:"ماما وبابا",text:"فخورين بيك أكتر من أي حاجة."},{from:"أصحابك",text:"من غيرك الأيام كانت هتبقى أتقل بكتير."}] },
-    { type:"letter", title:"رسالة ليك", text:"النهارده بتقفل فصل وبتفتح فصل جديد. اللي وصلته مش صدفة، ده تعبك. كمّل بنفس الشغف، والدنيا مستنياك.", sign:"— عيلتك" },
-    { type:"gift", title:"مفاجأتك جاهزة", hint:"المس الهدية", revealTitle:"رحلة التخرج!", reveal:"3 أيام في شرم الشيخ على حسابنا ✈️🌴", replay:"العب من الأول" }
-  ]
+  sounds: true,                    // soft effects: whoosh, cheer, paper, stamp (no music). false = silent
+  audio: "",                       // optional: "track.mp3" in this folder
+
+  name: "عمر",
+  hello: "مبروك يا باشمهندس عمر!",
+  sub: "خلّصت! خمس سنين وجه وقت ترمي الكاب",
+
+  diploma: {
+    title: "شهادة تقدير",
+    text: "يُشهد بأن عمر خالد قد أتمّ بنجاح خمس سنين من السهر والقهوة والمشاريع اللي اتسلّمت الساعة ١١:٥٩، وحصل على لقب",
+    degree: "بكالوريوس الهندسة، قسم عمارة",
+    school: "جامعة القاهرة · دفعة ٢٠٢٦",
+    stamp: "بامتياز"
+  },
+
+  // the yearbook page: messages from friends and family
+  yearbook: [
+    { from: "ماما", text: "فخورة بيك أكتر من أي حاجة في الدنيا 🤍" },
+    { from: "بابا", text: "دي البداية بس يا بطل" },
+    { from: "يوسف", text: "أخيراً هتبطّل تقول \"عندي تسليم\" 😂" },
+    { from: "نور", text: "مستنيين أول عمارة تبنيها!" }
+  ],
+
+  next: {
+    title: "الفصل الجاي",
+    text: "حفلة التخرج يوم الجمعة الساعة ٧ في البيت، والهدية مستنياك هناك 🎁"
+  },
+  from: "عيلتك وصحابك"
 };
