@@ -1,0 +1,79 @@
+/* Mother's Day: "A bouquet for mama". Warm linen, blush, sage, a vase that fills with flowers. */
+:root{
+  --linen:#FBF1E6; --ink:#4A3530; --muted:#8C716A; --blush:#F2B5B0; --rose:#D9707A; --sage:#8FAE8B; --sage2:#6E8F6A; --cream:#FFFAF3; --honey:#E8B04C;
+  --display:"Gulzar",serif; --body:"Tajawal",system-ui,sans-serif;
+}
+[lang=en]{--display:"Dancing Script",cursive;--body:"Nunito",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);font-size:17px;line-height:1.7;overflow:hidden;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(90% 60% at 50% 0%,#FFF8EF,transparent 70%),radial-gradient(80% 50% at 0% 100%,rgba(143,174,139,.22),transparent 70%),radial-gradient(70% 50% at 100% 90%,rgba(242,181,176,.3),transparent 70%),var(--linen)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+#app{position:fixed;inset:0;z-index:2}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 22px;text-align:center;
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .8s,transform .8s,visibility 0s .8s}
+.screen.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s .15s,transform .9s .15s,visibility 0s}
+.display{font-family:var(--display);font-weight:400;line-height:1.5}
+.mama{font-size:clamp(3.6rem,18vw,5rem);color:var(--rose);line-height:1.6}
+[lang=en] .mama{font-weight:700;line-height:1.2}
+.muted{color:var(--muted)}
+.btn{display:inline-block;margin-top:20px;padding:12px 30px;border-radius:999px;font-weight:700;color:var(--cream);background:var(--sage2);box-shadow:0 12px 22px -12px var(--sage2);transition:transform .15s,background .2s}
+.btn:active{transform:scale(.96)}
+@media (hover:hover){.btn:hover{background:#5D7B59}}
+.btn.light{background:var(--cream);color:var(--sage2);box-shadow:0 0 0 1px rgba(110,143,106,.4)}
+.fade{opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s;pointer-events:none}
+.fade.in{opacity:1;transform:none;pointer-events:auto}
+.hint{color:var(--muted);font-size:.95rem;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.4}}
+
+/* ---------- bouquet ---------- */
+.vasebox{position:relative;width:min(300px,78vw);cursor:pointer;touch-action:manipulation}
+.vasebox svg{display:block;width:100%;overflow:visible}
+.stem{fill:none;stroke:var(--sage2);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1s ease}
+.leaf{fill:var(--sage);transform-box:fill-box;transform-origin:0 50%;transform:scale(0);transition:transform .6s ease .5s}
+.bloom{transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-40deg);transition:transform .8s cubic-bezier(.2,1.5,.4,1) .8s}
+.grown .stem{stroke-dashoffset:0}
+.grown .leaf{transform:scale(1)}
+.grown .bloom{transform:none}
+.ribbon{opacity:0;transform:translateY(-8px);transition:opacity .6s,transform .6s cubic-bezier(.2,1.5,.4,1)}
+.tied .ribbon{opacity:1;transform:none}
+.vasebox.sway svg .flowers{animation:sway 6s ease-in-out infinite;transform-origin:150px 270px}
+@keyframes sway{50%{transform:rotate(1.5deg)}}
+.thank{min-height:3.6em;margin-top:6px;font-size:1.15rem;font-weight:500;max-width:28ch;transition:opacity .4s}
+.thank b{display:block;color:var(--rose);font-size:.85rem;font-weight:700}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(140,113,106,.25);transition:background .3s}
+.dots i.on{background:var(--rose)}
+
+/* ---------- letter ---------- */
+.card{position:relative;width:min(350px,100%);background:var(--cream);border-radius:6px;padding:30px 24px 24px;box-shadow:0 24px 44px -24px rgba(74,53,48,.45);text-align:start}
+.card .pressed{position:absolute;top:-18px;inset-inline-end:16px;width:64px;transform:rotate(12deg)}
+.card .pressed svg{width:100%;display:block}
+.card p.txt{font-size:1.1rem;line-height:2}
+.sigs{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-end;margin-top:16px}
+.sigs span{font-family:var(--display);font-size:1.5rem;color:var(--rose);transform:rotate(-4deg)}
+[lang=en] .sigs span{font-weight:700}
+
+/* ---------- tea + gift ---------- */
+.cup{position:relative;width:170px;cursor:pointer;margin-top:10px}
+.cup svg{display:block;width:100%;overflow:visible}
+.steam{position:absolute;bottom:72%;left:50%;width:0;height:0}
+.steam i{position:absolute;color:var(--blush);font-style:normal;font-size:20px;opacity:0;animation:steam 3s ease-out infinite}
+.steam i:nth-child(2){animation-delay:1s;left:-22px}.steam i:nth-child(3){animation-delay:2s;left:16px}
+@keyframes steam{0%{transform:translateY(0) scale(.6);opacity:0}30%{opacity:.8}100%{transform:translateY(-90px) scale(1.2);opacity:0}}
+.cup.hot .steam i{color:var(--rose);font-size:26px}
+.gift{background:var(--cream);border-radius:22px;padding:20px;width:min(340px,100%);margin-top:14px;box-shadow:0 18px 34px -22px rgba(74,53,48,.5)}
+.gift .display{font-size:1.9rem;color:var(--rose)}
+[lang=en] .gift .display{font-weight:700}
+
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.pt{position:absolute;top:-20px;width:12px;height:9px;border-radius:150% 0 150% 0;opacity:.6;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(50px,110vh) rotate(400deg)}}
+.sound{position:fixed;top:14px;inset-inline-end:14px;z-index:6;width:42px;height:42px;border-radius:50%;background:rgba(255,250,243,.9);color:var(--sage2);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(110,143,106,.3)}
+.sound svg{width:20px;height:20px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.3s!important;transition-delay:0s!important}
+  #petals{display:none}
+}

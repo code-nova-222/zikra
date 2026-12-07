@@ -1,0 +1,114 @@
+/* Ramadan: "Lantern night". Indigo sky, a crescent, a street of arches, warm amber lantern light. */
+:root{
+  --night:#121634; --night2:#1D2150; --ink:#F6EEDC; --muted:#B4B3D3; --amber:#F2B65C; --amber2:#FFD98F; --copper:#C9823A; --teal:#2E8C88;
+  --display:"Reem Kufi",serif; --body:"Almarai",system-ui,sans-serif;
+}
+[lang=en]{--display:"Marcellus",serif;--body:"Lato",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);font-size:17px;line-height:1.7;overflow:hidden;-webkit-font-smoothing:antialiased;background:var(--night)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+
+/* sky */
+#night{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 70% at 50% 0%,#2A2F6E,transparent 65%),linear-gradient(180deg,#171B43,var(--night) 60%,#0D1028)}
+#night>div{position:absolute;inset:0;transition:opacity 2.5s ease}
+.sunset{opacity:0;background:linear-gradient(180deg,#3B2A6B 0%,#B0507A 45%,#F08A4B 75%,#FFC46B 100%)}
+body.maghrib .sunset{opacity:1}
+.stars{background:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#fff,transparent),radial-gradient(1.2px 1.2px at 44% 22%,#fff,transparent),
+  radial-gradient(1px 1px at 62% 12%,#fff,transparent),radial-gradient(1.6px 1.6px at 80% 26%,#fff,transparent),radial-gradient(1px 1px at 90% 8%,#fff,transparent),
+  radial-gradient(1.2px 1.2px at 8% 40%,#fff,transparent),radial-gradient(1px 1px at 70% 40%,#fff,transparent),radial-gradient(1.3px 1.3px at 36% 46%,#fff,transparent);opacity:.8}
+body.maghrib .stars{opacity:.15}
+.moon{inset:auto!important;top:118px!important;inset-inline-start:13%!important;width:62px;height:62px;border-radius:50%;box-shadow:13px -7px 0 0 #F7E2A8;transform:rotate(-20deg);filter:drop-shadow(0 0 14px rgba(247,226,168,.45))}
+body.maghrib .moon{opacity:.35}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.6s ease;
+  background:radial-gradient(60% 45% at 50% 46%,rgba(255,190,100,.35),transparent 70%)}
+body.glow::after{opacity:1}
+
+/* hanging lantern string */
+#string{position:fixed;top:0;left:0;right:0;height:120px;z-index:1;pointer-events:none}
+#string svg.rope{position:absolute;top:0;left:0;width:100%;height:60px}
+.mini{position:absolute;top:0;width:22px;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+.mini svg{display:block;width:100%;overflow:visible}
+.mini .lite{opacity:0;transition:opacity .6s}
+.mini.on .lite{opacity:1}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+/* street silhouette */
+#street{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:1;pointer-events:none}
+#street svg{width:100%;height:100%;display:block}
+
+#app{position:fixed;inset:0;z-index:2}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 22px 150px;text-align:center;
+  opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+.screen.on{opacity:1;visibility:visible;transition:opacity 1s .2s,visibility 0s}
+.screen.scroll{justify-content:flex-start;overflow-y:auto;padding-bottom:160px}
+.screen.scroll>*{flex-shrink:0}
+.display{font-family:var(--display);font-weight:700;line-height:1.35;font-size:1.55rem}
+.muted{color:var(--muted)}
+.btn{display:inline-block;margin-top:22px;padding:12px 30px;border-radius:14px;font-weight:700;color:#2A1A08;background:linear-gradient(180deg,var(--amber2),var(--amber));
+  box-shadow:0 0 0 1px rgba(255,217,143,.5),0 14px 30px -12px rgba(242,182,92,.8);text-decoration:none;transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{filter:brightness(1.06)}}
+.btn.ghost{background:transparent;color:var(--amber2);box-shadow:0 0 0 1px rgba(255,217,143,.5)}
+.fade{opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s;pointer-events:none}
+.fade.in{opacity:1;transform:none;pointer-events:auto}
+.hint{margin-top:12px;color:var(--muted);font-size:.95rem;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.4}}
+
+/* ---------- 0. the fanous ---------- */
+.fanous{width:140px;cursor:pointer;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+.fanous svg{display:block;width:100%;overflow:visible}
+.fanous .flame{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .4s}
+.fanous .panes{transition:fill 1.2s ease}
+.fanous .halo{opacity:0;transition:opacity 1.4s ease}
+.fanous.lit .flame{opacity:1;animation:flick .2s ease-in-out infinite alternate}
+.fanous.lit .panes{fill:url(#glass-lit)}
+.fanous.lit .halo{opacity:1}
+@keyframes flick{to{transform:scale(1.06,.94)}}
+.greet{font-size:clamp(2.6rem,13vw,3.6rem);color:var(--amber2);text-shadow:0 0 24px rgba(242,182,92,.45)}
+.who{font-size:1.5rem;margin-top:2px}
+
+/* ---------- 1. maghrib cannon ---------- */
+.cannon{width:210px;cursor:pointer;margin-top:10px;position:relative}
+.cannon svg{display:block;width:100%;overflow:visible}
+.cannon .barrel{transform-box:fill-box;transform-origin:20% 70%;transition:transform .12s}
+.cannon.fire .barrel{animation:recoil .5s ease-out}
+@keyframes recoil{20%{transform:translateX(14px) rotate(4deg)}}
+[dir=ltr] .cannon svg{transform:scaleX(-1)}
+.puff{position:absolute;top:8px;width:40px;height:40px;border-radius:50%;background:rgba(240,235,230,.9);opacity:0;pointer-events:none}
+.cannon.fire .puff{animation:puff 1.6s ease-out forwards}
+.cannon.fire .puff:nth-child(2){animation-delay:.08s}.cannon.fire .puff:nth-child(3){animation-delay:.16s}
+@keyframes puff{0%{opacity:.95;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(3)}}
+.flash{position:fixed;inset:0;z-index:9;background:#FFE7B3;opacity:0;pointer-events:none}
+.flash.go{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.shake{animation:quake .5s}
+@keyframes quake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-2px,1px)}}
+.table{width:min(340px,100%);border-radius:24px;padding:20px;background:rgba(18,22,52,.75);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(255,217,143,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chips span{padding:6px 12px;border-radius:999px;background:rgba(242,182,92,.15);box-shadow:0 0 0 1px rgba(242,182,92,.35);font-size:.95rem;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.chips span.in{opacity:1;transform:none}
+.duaa{font-family:var(--display);font-size:1.25rem;color:var(--amber2);line-height:1.8}
+
+/* ---------- 2. invitation ---------- */
+.invite{width:min(350px,100%);border-radius:28px 28px 22px 22px;padding:28px 22px 22px;background:linear-gradient(180deg,rgba(46,140,136,.25),rgba(18,22,52,.85));
+  box-shadow:0 0 0 1px rgba(255,217,143,.35);position:relative;backdrop-filter:blur(6px)}
+.invite::before{content:"";position:absolute;inset:8px;border-radius:22px 22px 16px 16px;border:1px dashed rgba(255,217,143,.3);pointer-events:none}
+.clock{display:flex;gap:8px;justify-content:center;margin:14px 0 8px}
+.clock div{min-width:62px;padding:8px 4px;border-radius:12px;background:rgba(242,182,92,.12)}
+.clock b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1.1;color:var(--amber2)}
+.clock small{font-size:.75rem;color:var(--muted)}
+.maplink{display:inline-block;margin-top:2px;color:var(--amber2)}
+.field{width:100%;margin-top:16px;font:inherit;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,217,143,.3);border-radius:12px;padding:11px 14px;text-align:center}
+.field:focus{outline:none;border-color:var(--amber)}
+.shake2{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.from{margin-top:16px;font-family:var(--display);color:var(--amber2);font-size:1.2rem}
+
+.sound{position:fixed;top:14px;inset-inline-end:14px;z-index:6;width:42px;height:42px;border-radius:50%;background:rgba(18,22,52,.7);color:var(--amber2);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(255,217,143,.35)}
+.sound svg{width:20px;height:20px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.3s!important;transition-delay:0s!important}
+}

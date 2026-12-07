@@ -1,17 +1,46 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
+// Wedding invitation: sealed envelope -> invitation card -> verse & duaa -> the day & RSVP -> blessing.
+// English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
   lang: "ar", dir: "rtl",
-  title: "فرح سارة وعمر 💍",
-  music: "",
-  stages: [
-    { type:"intro", emoji:"💍", title:"سارة وعمر", text:"بنتجوز! وعاملينلكم رحلة صغيرة قبل ما تيجوا الفرح.", next:"ابدأ الرحلة" },
-    { type:"countdown", title:"فاضل على الفرح", text:"الجمعة 16 أبريل 2027، الساعة 7 مساءً", date:"2027-04-16T19:00:00" },
-    { type:"quiz", q:"فين اتقابلنا أول مرة؟", options:["في الجامعة","في فرح صاحب","على الإنترنت","في المترو"], correct:1, right:"صح! فرح صاحبنا كان البداية 💫", wrong:"لأ، فكّر تاني" },
-    { type:"timeline", title:"حكايتنا", items:[{t:"2019",x:"اتقابلنا واتخانقنا على أغنية 3 ساعات."},{t:"2022",x:"أول سفرية سوا. ضعنا ولقينا أحلى أكل في حياتنا."},{t:"2026",x:"عمر طلب، وسارة قالت أيوه قبل ما يخلص الجملة."}] },
-    { type:"memory", q:"لاقي الأزواج", emojis:["💍","💐","🕊️","🥂","🎶","💌"] },
-    { type:"words", q:"رتّب الكلمات", words:["حضوركم","هو","أجمل","هدية","لينا"], msg:"ده بالظبط اللي إحنا حاسّينه 🤍" },
-    { type:"choice", q:"هتيجوا فرحنا؟", yes:"أكيد هنيجي 💃", no:"مش هقدر", yesMsg:"عظيم! مستنيينكم 🎉", noMsg:"طيب فكّر تاني 😉", dodges:4 },
-    { type:"rsvp", title:"أكّد حضورك", text:"بضغطة هيوصلنا ردّك على واتساب", whatsapp:"201000000000", button:"ابعت تأكيد الحضور", thanks:"شكراً! شرفتونا ❤️", message:"تأكيد حضور فرح سارة وعمر: {name} - عدد الأفراد: {n}" },
-    { type:"gift", title:"في حاجة مستنياك", hint:"المس الهدية", revealTitle:"الطاولة رقم 7", reveal:"محجوزة باسمك، وفيها مفاجأة صغيرة. نورتونا! 🤍", replay:"ارجع من الأول" }
-  ]
+  title: "دعوة زفاف سارة وعمر",
+  sounds: true,                    // soft effects: seal crack, paper, chimes (no music). false = silent
+  audio: "",                       // optional: "track.mp3" in this folder (e.g. a nasheed), loops softly after the seal opens
+
+  bride: "سارة",
+  groom: "عمر",
+  initials: "س ع",                 // shown on the wax seal and the last screen
+  bismillah: "بسم الله الرحمن الرحيم",
+  hosts: "تتشرّف أسرة الأستاذ محمود علي وأسرة الأستاذ خالد حسن",   // leave "" to hide
+  invite: "بدعوتكم لحضور حفل زفاف نجليهما",
+
+  date: "2027-04-16T19:00:00",     // used for the countdown and the calendar
+  dateText: "الجمعة ١٦ أبريل ٢٠٢٧",
+  timeText: "بعد صلاة المغرب",
+  durationHours: 5,                // for "add to calendar"
+
+  venue: {
+    name: "قاعة الياسمين",
+    address: "فندق النيل، الزمالك، القاهرة",
+    map: "https://maps.google.com/?q=Zamalek+Cairo"
+  },
+  dress: "رسمي، والألوان الهادية تنوّر 🤍",
+
+  verse: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
+  verseRef: "سورة الروم، الآية ٢١",
+
+  duaas: [
+    "بارك الله لكما وبارك عليكما وجمع بينكما في خير",
+    "ربنا يتمّم بخير ويجعله بيت مليان مودة ورحمة",
+    "اللهم ألّف بين قلبيهما وارزقهما الذرية الصالحة"
+  ],
+
+  rsvp: {
+    whatsapp: "201000000000",      // the couple's number, country code without +
+    max: 6,                        // max guests per invitation
+    yesMessage: "تأكيد حضور زفاف سارة وعمر 🤍\nالاسم: {name}\nعدد الأفراد: {n}\nدعوتي لكم: {duaa}",
+    noMessage: "معتذر عن حضور زفاف سارة وعمر 🤍\nالاسم: {name}\nدعوتي لكم: {duaa}"
+  },
+
+  closing: "بارك الله لكما وبارك عليكما وجمع بينكما في خير"
 };

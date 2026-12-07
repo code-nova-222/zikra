@@ -1,16 +1,37 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
+// Sebou': knock the mortar 7 times to hear the name -> stamp the baby's footprints -> open the sebou bag and the invitation.
+// English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
-  lang: "ar", dir: "rtl", title: "سبوع يوسف 👶", music: "",
-  stages: [
-    { type:"intro", emoji:"👶", title:"وصل الغالي!", text:"ربنا رزقنا بمولود جميل، وعاملينلكم مفاجأة صغيرة.", next:"عايز أعرف" },
-    { type:"quiz", q:"تتوقعوا المولود ولد ولا بنت؟", options:["ولد 👦","بنت 👧"], right:"هتعرفوا الاسم كمان شوية!" },
-    { type:"tap", q:"هدهدي المهد! المسيه 5 مرات", emoji:"🍼", count:5, msg:"نام الغالي 🌙" },
-    { type:"memory", q:"لاقي الأزواج", emojis:["🍼","🧸","👶","🎀","🌙","🧿"] },
-    { type:"scratch", q:"اكشطوا عشان تعرفوا الاسم", text:"اسمه: يوسف ✨" },
-    { type:"words", q:"رتّب الدعاء", words:["اللهم","بارك","فيه","واجعله","من","الصالحين"], msg:"اللهم آمين 🤲" },
-    { type:"countdown", title:"فاضل على السبوع", text:"الجمعة 12 فبراير، 6 مساءً", date:"2027-02-12T18:00:00" },
-    { type:"rsvp", title:"هتشرّفونا؟", text:"أكّد حضورك على واتساب", whatsapp:"201000000000", button:"ابعت تأكيد الحضور", thanks:"شكراً! ربنا يبارك فيكم 🤍", message:"تأكيد حضور سبوع يوسف: {name} - عدد الأفراد: {n}" },
-    { type:"wishes", title:"دعواتكم", items:[{from:"تيتا",text:"ربنا يحفظه ويجعله قرة عين لأهله."},{from:"خالو",text:"أول خروجة هتبقى معايا!"}] },
-    { type:"gift", title:"مفاجأة السبوع", hint:"المسوا الهدية", revealTitle:"يوسف", reveal:"نورتوا السبوع. الدعوات وسُبحة السبوع في انتظاركم! 🧿", replay:"من الأول" }
-  ]
+  lang: "ar", dir: "rtl",
+  title: "سبوع يوسف 👶",
+  sounds: true,                    // soft effects: brass knocks, stamp, rustle (no music). false = silent
+  audio: "",                       // optional: "track.mp3" in this folder
+  gender: "boy",                   // "boy" (baby blue) or "girl" (baby pink)
+
+  intro: "وصل الغالي! بس اسمه لسه سر..",
+  name: "يوسف",
+  meaning: "على اسم سيدنا يوسف، ربنا يرزقه جماله وصبره",
+  parents: "ابن سلمى وكريم",
+
+  born: {                          // the birth card. Remove a line to hide it.
+    day: "الجمعة ٥ فبراير ٢٠٢٧",
+    time: "٣:٢٠ الفجر",
+    weight: "٣٫٢ كيلو",
+    length: "٥٠ سم"
+  },
+  duaa: "اللهم بارك فيه، واجعله من عبادك الصالحين، وقُرّة عين لأهله",
+
+  invite: {
+    title: "مستنيينكم في السبوع",
+    dateText: "الجمعة ١٢ فبراير، الساعة ٦ المغرب",
+    date: "2027-02-12T18:00:00",
+    place: "بيت جدو، مدينة نصر",
+    map: "https://maps.google.com/?q=Nasr+City+Cairo"
+  },
+  rsvp: {
+    whatsapp: "201000000000",      // country code without +. Leave "" to hide the reply.
+    max: 8,
+    message: "جايين السبوع إن شاء الله 🤍 - {name} ({n})"
+  },
+  from: "سلمى وكريم"
 };

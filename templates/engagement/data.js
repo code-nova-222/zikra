@@ -1,15 +1,44 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
+// Engagement: a ring box opens -> polaroids of how it happened -> "him or her?" -> the party invitation.
+// Photos: put them in this folder and write photo:"photo1.jpg". Leave photo empty to show the emoji.
+// English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
-  lang: "ar", dir: "rtl", title: "خطوبة منى وكريم 💍", music: "",
-  stages: [
-    { type:"intro", emoji:"💍", title:"منى وكريم", text:"اتخطبنا! وعاملينلكم رحلة صغيرة قبل ما تيجوا.", next:"ابدأ الرحلة" },
-    { type:"countdown", title:"فاضل على الخطوبة", text:"الخميس 3 يونيو 2027، 8 مساءً", date:"2027-06-03T20:00:00" },
-    { type:"quiz", q:"مين اللي قال أحبك الأول؟", options:["منى","كريم","في نفس الوقت","محدش اعترف لحد دلوقتي 😅"], correct:0, right:"منى، وكريم اتكسف يرد 😂", wrong:"لأ، فكّر تاني" },
-    { type:"timeline", title:"حكايتنا", items:[{t:"2022",x:"اتقابلنا في شغل مشترك واتخانقنا على أول اجتماع."},{t:"2024",x:"أول سفرية، وأول مرة أحس إني لقيت بيتي."},{t:"2026",x:"كريم جاب الدبلة، ومنى بكت قبل ما تقول أيوه."}] },
-    { type:"memory", q:"لاقي الأزواج", emojis:["💍","🥂","💐","🕯️","🍰","📸"] },
-    { type:"words", q:"رتّب الكلمات", words:["فرحتنا","مش","كاملة","من","غيركم"], msg:"وإنتوا نور الفرحة 🤍" },
-    { type:"choice", q:"هتيجوا خطوبتنا؟", yes:"أكيد هنيجي 💃", no:"مش هقدر", yesMsg:"عظيم! مستنيينكم 🎉", noMsg:"فكّر تاني 😉", dodges:4 },
-    { type:"rsvp", title:"أكّد حضورك", text:"ردّك هيوصلنا على واتساب", whatsapp:"201000000000", button:"ابعت تأكيد الحضور", thanks:"شكراً! شرفتونا ❤️", message:"تأكيد حضور خطوبة منى وكريم: {name} - عدد الأفراد: {n}" },
-    { type:"gift", title:"في حاجة مستنياك", hint:"المس الهدية", revealTitle:"طاولة رقم 4", reveal:"محجوزة باسمك. ومعاها حتة جاتوه من التورتة! 🍰", replay:"ارجع من الأول" }
-  ]
+  lang: "ar", dir: "rtl",
+  title: "خطوبة منى وكريم 💍",
+  sounds: true,                    // soft effects: box click, sparkles, swipes (no music). false = silent
+  audio: "",                       // optional: "track.mp3" in this folder, loops softly after the box opens
+
+  her: { name: "منى", photo: "", emoji: "👩🏻" },
+  him: { name: "كريم", photo: "", emoji: "👨🏻" },
+  saidYes: "قالت أيوه!",
+  line: "وقرّرنا نكمّل الحكاية سوا 💍",
+
+  // swipe the top polaroid away to see the next
+  polaroids: [
+    { photo: "", emoji: "☕", caption: "أول قهوة.. اتأخر نص ساعة" },
+    { photo: "", emoji: "🌊", caption: "إسكندرية، وأول صورة سوا" },
+    { photo: "", emoji: "💍", caption: "طلبها قدّام البحر، وهي عيطت قبل ما يكمّل" }
+  ],
+
+  // "him or her?": answer is "her", "him" or "both". There is no wrong answer, only a reaction.
+  game: [
+    { q: "مين اللي بيتأخر دايماً؟", answer: "him", say: "كريم طبعاً، من أول قهوة 😂" },
+    { q: "مين اللي قال \"بحبك\" الأول؟", answer: "her", say: "منى، وكريم اتكسف يرد 🙈" },
+    { q: "مين اللي بيختار الأكل؟", answer: "both", say: "ولا حد.. بيفضلوا يقولوا \"اللي تحبه\" ساعة 😅" }
+  ],
+
+  party: {
+    title: "مستنيينكم في الخطوبة",
+    date: "2027-06-03T20:00:00",
+    dateText: "الخميس ٣ يونيو ٢٠٢٧ · ٨ مساءً",
+    venue: "نادي الجزيرة، الزمالك",
+    map: "https://maps.google.com/?q=Gezira+Club"
+  },
+
+  rsvp: {
+    whatsapp: "201000000000",      // country code without +. Leave "" to hide the RSVP.
+    max: 6,
+    message: "تأكيد حضور خطوبة منى وكريم 💍\nالاسم: {name}\nعدد الأفراد: {n}"
+  },
+  thanks: "هتنوّرونا! 🤍"
 };
