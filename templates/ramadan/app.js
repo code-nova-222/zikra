@@ -120,7 +120,7 @@
     var table = el("div", "fade"), card = el("div", "table"), chips = el("div", "chips");
     (D.table || []).forEach(function (t) { chips.appendChild(el("span", null, t)); });
     add(card, el("p", "display", D.iftarTitle), chips, el("p", "duaa", D.duaa));
-    add(table, card, btn("btn", T.toInvite, function () { go(2); }));
+    add(table, card, btn("btn", L === "ar" ? "يلا نلعب لحد الفطار 🎮" : "A quick game before iftar 🎮", function () { go(2); }));
     add(s, intro, table);
     var fired = false;
     cn.onclick = function () {
@@ -135,7 +135,30 @@
     s._fired = function () { return fired; };
   }, function () { if (!screens[1]._fired()) document.body.classList.add("maghrib"); document.body.classList.add("glow"); minis.forEach(function (m) { m.classList.add("on"); }); });
 
-  /* 2. the iftar invitation */
+  /* 2. a game while we wait for the guests: match the Ramadan pairs */
+  screen("", function (s) {
+    var P = (D.pairs && D.pairs.length ? D.pairs : ["🏮", "🌙", "🌴", "🥁", "🍲", "🕌"]).slice(0, 6), grid = el("div", "pairs"), open = [], found = 0, moves = 0;
+    var info = el("p", "muted"), done = el("div", "fade");
+    function knock(f) { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .5, t + .08); env(g, t, .12, .003, .09); o.connect(g); g.connect(S.master); o.start(t); o.stop(t + .15); }
+    function setInfo() { info.textContent = (L === "ar" ? "الأزواج: " : "Pairs: ") + found + " / " + P.length; }
+    P.concat(P).map(function (v) { return { v: v, r: Math.random() }; }).sort(function (a, b) { return a.r - b.r; }).forEach(function (c) {
+      var b = btn("pc", null, function () {
+        if (b.classList.contains("up") || open.length === 2) return; b.classList.add("up"); knock(700); open.push(b);
+        if (open.length === 2) {
+          moves++;
+          if (open[0]._v === open[1]._v) { open.forEach(function (x) { x.classList.add("ok"); }); open = []; found++; bell(NOTES[found % NOTES.length], 0, .5); setInfo();
+            if (found === P.length) setTimeout(function () { done.classList.add("in"); }, 500); }
+          else setTimeout(function () { open.forEach(function (x) { x.classList.remove("up"); }); open = []; knock(300); }, 800);
+        }
+      });
+      b._v = c.v; add(b, el("span", "pf", "؟"), el("span", "pv", c.v)); grid.appendChild(b);
+    });
+    setInfo();
+    add(done, el("p", "display", L === "ar" ? "برافو! لقيتهم كلهم 🌙" : "Well done! You found them all 🌙"), btn("btn", T.toInvite, function () { go(3); }));
+    add(s, el("p", "display", L === "ar" ? "طابق الصور على ما الأكل يجهز" : "Match the pairs while iftar gets ready"), info, grid, done);
+  });
+
+  /* 3. the iftar invitation */
   var tick = null;
   screen("scroll", function (s) {
     var I = D.invite || {}, card = el("div", "invite");

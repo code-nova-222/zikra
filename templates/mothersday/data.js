@@ -2,6 +2,7 @@
 // Mother's Day: tap to grow a bouquet, one flower per "thank you" -> a letter from the kids -> a cup of tea and a gift.
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "linen",                 // linen | lavender | peach | sky  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "لأحلى ماما 🌷",
   sounds: true,                    // soft chimes as flowers bloom (no music). false = silent

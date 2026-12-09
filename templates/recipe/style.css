@@ -1,0 +1,75 @@
+/* Mother's Day: "Mum's recipe" */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);font-size:17px;line-height:1.7;overflow:hidden;-webkit-font-smoothing:antialiased;background:var(--bg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+#app{position:fixed;inset:0;z-index:2}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px 40px;text-align:center;overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.screen.on{opacity:1;visibility:visible;transition:opacity .7s .1s,visibility 0s}
+.screen.scroll{justify-content:flex-start;overflow-y:auto;overflow-x:hidden}
+.screen.scroll>*{flex-shrink:0}
+.h{font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:1.4}
+.sub{color:var(--muted)}
+.btn{display:inline-block;margin-top:18px;padding:12px 30px;border-radius:999px;font-weight:700;color:var(--on,#fff);background:var(--accent);text-decoration:none;
+  box-shadow:0 12px 24px -12px var(--accent);transition:transform .12s,filter .2s,opacity .4s}
+.btn:active{transform:scale(.96)}
+@media (hover:hover){.btn:hover{filter:brightness(1.07)}}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.hint{margin-top:14px;color:var(--muted);font-size:.92rem;animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.fade{opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s;pointer-events:none}
+.fade.in{opacity:1;transform:none;pointer-events:auto}
+.sound{position:fixed;top:14px;inset-inline-end:14px;z-index:30;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sound svg{width:22px;height:22px}
+.pic{display:grid;place-items:center;overflow:hidden;font-size:2.6rem;background:var(--card)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.count{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;direction:ltr}
+.count div{min-width:60px;padding:8px 4px;border-radius:14px;background:var(--card);box-shadow:0 6px 16px -10px rgba(0,0,0,.3)}
+.count b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.2}
+.count small{font-size:.72rem;color:var(--muted)}
+.today{font-weight:700}
+.rsvp{width:100%;max-width:330px;margin:16px auto 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.inp{width:100%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-align:center;outline:none}
+.inp:focus{border-color:var(--accent)}.inp.err{border-color:#E0503F;animation:no .3s}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lbl{font-size:.85rem;color:var(--muted);margin-top:6px}
+.stepper{display:flex;align-items:center;gap:16px}
+.stepper .st{width:40px;height:40px;border-radius:50%;background:var(--card);font-size:1.3rem;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line)}
+.stepper b{min-width:30px;font-size:1.3rem}
+.place{font-weight:700;margin-top:6px}
+.when{color:var(--muted)}
+:root{--bg:#FBF3E6;--ink:#4A2E24;--muted:#93766A;--accent:#C9503A;--card:#FFFCF5;--line:#EAD8C2;--display:"Aref Ruqaa","Amiri",serif;--body:"Tajawal",sans-serif}
+body{background:linear-gradient(90deg,rgba(201,80,58,.08) 50%,transparent 0) 0 0/40px 40px,linear-gradient(rgba(201,80,58,.08) 50%,transparent 0) 0 0/40px 40px,var(--bg)}
+.h{font-weight:700}.h.big{font-size:2.2rem;color:var(--accent)}.h.small{font-size:1.3rem;margin-top:22px}
+.rcard{width:min(88vw,340px);background:var(--card);border-radius:6px;padding:22px 20px;box-shadow:0 20px 34px -22px rgba(80,40,20,.6);border-top:10px solid var(--accent);background-image:repeating-linear-gradient(transparent 0 33px,#E8D6C0 33px 34px)}
+.rcard small{color:var(--muted);letter-spacing:.1em}
+.ing{list-style:none;margin-top:12px;text-align:start}
+.ing li{display:flex;gap:10px;align-items:baseline;line-height:34px}
+.ing b{color:var(--accent);min-width:74px;font-size:.9rem}
+.pot{position:relative;width:220px;margin:30px 0 6px}
+.pot svg{width:100%;display:block}
+.pot.bub .soup{animation:bub .5s}
+@keyframes bub{50%{transform:translateY(-4px);fill:#F2B07A}}
+.pot.stir svg{animation:stir .7s}
+@keyframes stir{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.steam{position:absolute;left:30%;right:30%;top:-40px;height:50px;display:flex;justify-content:space-around;opacity:0;transition:opacity 1s}
+.pot.done .steam{opacity:1}
+.steam i{width:8px;height:40px;border-radius:8px;background:rgba(255,255,255,.9);filter:blur(4px);animation:steam 2s infinite}
+.steam i:nth-child(2){animation-delay:.6s}.steam i:nth-child(3){animation-delay:1.2s}
+@keyframes steam{from{transform:translateY(20px);opacity:0}50%{opacity:1}to{transform:translateY(-20px);opacity:0}}
+.shelf{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:340px;margin-top:10px}
+.ingb{display:flex;flex-direction:column;align-items:center;padding:8px 10px;background:var(--card);border-radius:14px;box-shadow:0 4px 10px rgba(80,40,20,.12);touch-action:none;transition:transform .45s cubic-bezier(.5,0,.5,1),opacity .3s;position:relative;z-index:3}
+.ingb.drag{transition:none;z-index:6}
+.ingb .ie{font-size:2rem}.ingb small{font-size:.72rem;color:var(--muted)}
+.dish{position:relative;width:200px;height:150px;margin:40px 0 10px}
+.dish .plate{position:absolute;left:0;right:0;bottom:0;height:70px;border-radius:50%;background:radial-gradient(#fff 55%,#E8DCCB 56%);font-size:3.4rem;line-height:50px}
+.cloche{position:absolute;left:14px;right:14px;bottom:24px;height:110px;border-radius:110px 110px 10px 10px;background:linear-gradient(110deg,#E6E6EA,#B9BAC2 60%,#DADBE0);box-shadow:inset -10px -6px 20px rgba(0,0,0,.15);transition:transform .9s cubic-bezier(.4,-.3,.4,1.3)}
+.cloche::before{content:"";position:absolute;top:-12px;left:calc(50% - 12px);width:24px;height:16px;border-radius:12px 12px 4px 4px;background:#9C9DA6}
+.dish.up .cloche{transform:translate(90px,-120px) rotate(30deg)}
+.steps{text-align:start;max-width:330px;margin:8px auto 0;padding-inline-start:22px;line-height:1.9}
+.steps li::marker{color:var(--accent);font-weight:700}

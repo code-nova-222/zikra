@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 :focus-visible{outline:2px solid var(--amber);outline-offset:4px}
 
 /* sky */
-#night{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 70% at 50% 0%,#2A2F6E,transparent 65%),linear-gradient(180deg,#171B43,var(--night) 60%,#0D1028)}
+#night{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--night2) 70%,#fff 8%),transparent 65%),linear-gradient(180deg,var(--night2),var(--night) 60%,color-mix(in srgb,var(--night) 80%,#000))}
 #night>div{position:absolute;inset:0;transition:opacity 2.5s ease}
 .sunset{opacity:0;background:linear-gradient(180deg,#3B2A6B 0%,#B0507A 45%,#F08A4B 75%,#FFC46B 100%)}
 body.maghrib .sunset{opacity:1}
@@ -112,3 +112,17 @@ body.glow::after{opacity:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.3s!important;transition-delay:0s!important}
 }
+
+/* ===== looks: [data-look] on <html> (data.js look, or ?look=). night | teal | plum | royal ===== */
+[data-look=teal],[data-look=teal] body{--night:#0B2A2E;--night2:#124046;--amber:#F2C14E;--amber2:#FFE08F;--copper:#D9822B;--muted:#A9C9C6}
+[data-look=plum],[data-look=plum] body{--night:#2A1030;--night2:#45204F;--amber:#F5B95C;--amber2:#FFD89A;--muted:#C9A9CF}
+[data-look=royal],[data-look=royal] body{--night:#0A1F44;--night2:#143468;--amber:#E8C15A;--amber2:#FFE39A;--muted:#A8B8D8}
+
+/* the pairs game */
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(88vw,330px);margin:12px 0 4px;perspective:700px}
+.pc{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .45s}
+.pc.up{transform:rotateY(180deg)}
+.pc .pf,.pc .pv{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pc .pf{background:linear-gradient(160deg,var(--amber2),var(--amber));color:#2A1A08;font-weight:700;font-size:1.4rem}
+.pc .pv{transform:rotateY(180deg);background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,217,143,.4);font-size:1.8rem}
+.pc.ok .pv{box-shadow:0 0 16px rgba(255,217,143,.6),inset 0 0 0 2px var(--amber2)}

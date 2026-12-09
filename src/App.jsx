@@ -1,7 +1,7 @@
 import { useState } from "react";
-import config from "./config.js";
 import { LangProvider, prefersReducedMotion } from "./lang.jsx";
 import Header from "./components/Header.jsx";
+import IdeaRibbon from "./components/IdeaRibbon.jsx";
 import Hero from "./components/Hero.jsx";
 import Templates from "./components/Templates.jsx";
 import OrderForm from "./components/OrderForm.jsx";
@@ -9,8 +9,9 @@ import PayDialog from "./components/PayDialog.jsx";
 import { Features, HowItWorks, Pricing, Faq, Footer } from "./components/Sections.jsx";
 
 export default function App() {
-  // The chosen template is shared: the gallery sets it, the order form reads it.
-  const [template, setTemplate] = useState(config.templates[0].id);
+  // Where the order starts from is shared: the examples gallery sets it, the order form reads it.
+  // "idea" (their own idea), "create" (we create one) or a template id ("something like this example").
+  const [template, setTemplate] = useState("idea");
   const [order, setOrder] = useState(null);
 
   const pickTemplate = (id) => {
@@ -21,11 +22,11 @@ export default function App() {
   return (
     <LangProvider>
       <div className="glow" aria-hidden="true"><i className="blob b1" /><i className="blob b2" /><i className="blob b3" /></div>
-      <Header />
+      <div className="topbar"><Header /><IdeaRibbon /></div>
       <main>
         <Hero />
         <Features />
-        <Templates onPick={pickTemplate} />
+        <Templates onPick={pickTemplate} onIdea={() => pickTemplate("idea")} />
         <HowItWorks />
         <Pricing />
         <OrderForm template={template} setTemplate={setTemplate} onSubmit={setOrder} />

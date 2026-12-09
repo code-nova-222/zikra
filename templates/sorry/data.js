@@ -1,8 +1,9 @@
 // ====== EDIT ONLY THIS FILE FOR EACH CUSTOMER ======
-// Sorry: rain on glass -> a crumpled note she unfolds -> the letter, line by line -> one question -> the sky clears.
+// Sorry: rain on glass -> a crumpled note she unfolds -> the letter, line by line -> (optional) photos behind a fogged window -> one question -> the sky clears.
 // The texts speak to a woman by default. For a man, change the words in "ui" below (e.g. "افتحها").
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "rain",                  // rain | dawn | sepia  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "ليلى 🤍",
   sounds: true,                    // soft rain and paper sounds (no music). false = silent
@@ -20,6 +21,12 @@ window.EVENT = {
     "أنا آسف، من قلبي."
   ],
   sign: "أحمد",
+
+  // optional: her photos behind a fogged-up window; she wipes the fog to see each one. Delete "photos" to skip.
+  photosTitle: "وفي حاجات مقدرتش أقولها",
+  photos: [
+    // { src: "photos/photo1.jpg", caption: "ضحكتك دي أحلى حاجة في يومي" }
+  ],
 
   question: "نبدأ صفحة جديدة؟",
   yes: "يلا نبدأ",

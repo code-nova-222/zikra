@@ -2,6 +2,7 @@
 // Anniversary: a counter of every second together -> a constellation of memories that becomes a heart -> a letter -> a sky lantern.
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "night",                 // night | wine | forest | dusk  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "ذكرى حبنا ✨",
   sounds: true,                    // soft chimes on the stars, a whoosh for the lantern (no music). false = silent

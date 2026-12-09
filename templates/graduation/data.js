@@ -2,6 +2,7 @@
 // Graduation: toss the cap -> the diploma unrolls -> the yearbook page of wishes -> the next chapter.
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "navy",                  // navy | maroon | emerald | black  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "مبروك التخرج يا عمر 🎓",
   sounds: true,                    // soft effects: whoosh, cheer, paper, stamp (no music). false = silent

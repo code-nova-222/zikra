@@ -4,6 +4,7 @@ import { TPL } from "../i18n.js";
 import { useLang } from "../lang.jsx";
 
 const EMPTY = { name: "", phone: "", who: "", date: "", custom: "", story: "", puzzles: "", extra: "", speed: "standard" };
+const START = { idea: "my own idea", create: "create one for me" };
 const REQUIRED = ["name", "phone", "who", "date"];
 
 /* Builds the pre-filled WhatsApp message (always in English, like before). */
@@ -12,13 +13,13 @@ function buildMessage(f, template, ref, amount) {
     `*Zikra order ${ref}*`,
     `Name: ${f.name}`,
     `Phone: ${f.phone}`,
-    `Template: ${template} (${TPL[template].en[0]})`,
+    `Start from: ${START[template] || `something like the ${template} example (${TPL[template].en[0]})`}`,
   ];
   if (template === "custom") lines.push(`Custom event: ${f.custom || "-"}`);
   lines.push(
     `For: ${f.who}`,
     `Date: ${f.date}`,
-    `Delivery: ${f.speed === "fast" ? "24 hours" : "48 hours"} - ${amount} EGP`,
+    `Delivery: ${f.speed === "fast" ? "1 day" : "2 days"} - ${amount} EGP`,
     `Story: ${f.story || "-"}`,
     `Puzzles/questions: ${f.puzzles || "-"}`,
     `Colors/song: ${f.extra || "-"}`,
@@ -64,7 +65,11 @@ export default function OrderForm({ template, setTemplate, onSubmit }) {
           <div className="row">
             <label><span>{t("l_tpl")}</span>
               <select name="template" value={template} onChange={(e) => setTemplate(e.target.value)}>
-                {config.templates.map((tp) => <option key={tp.id} value={tp.id}>{TPL[tp.id].e} {tname(tp.id)}</option>)}
+                <option value="idea">{t("st_idea")}</option>
+                <option value="create">{t("st_create")}</option>
+                <optgroup label={t("st_like")}>
+                  {config.templates.map((tp) => <option key={tp.id} value={tp.id}>{TPL[tp.id].e} {tname(tp.id)}</option>)}
+                </optgroup>
               </select>
             </label>
             <label><span>{t("l_who")}</span><input name="who" value={f.who} onChange={set} required /></label>

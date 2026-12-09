@@ -4,9 +4,9 @@
   var D = window.EVENT, L = D.lang === "en" ? "en" : "ar";
   var UI = {
     ar: { tapPaper: "المسي الورقة عشان تفتحيها", again: "كمان مرة", last: "خلاص، آخر مرة", tapLine: "المسي الجواب عشان تكمّلي",
-      next: "كمّلي", reply: "ابعتي ردّك", changed: "غيّرت رأيي 🙂", reread: "اقري الجواب تاني", soundOn: "تشغيل الصوت", soundOff: "كتم الصوت" },
+      next: "كمّلي", wipe: "امسحي البخار عن الشباك", nextPhoto: "اللي بعدها", reply: "ابعتي ردّك", changed: "غيّرت رأيي 🙂", reread: "اقري الجواب تاني", soundOn: "تشغيل الصوت", soundOff: "كتم الصوت" },
     en: { tapPaper: "Tap the paper to open it", again: "Again", last: "One last time", tapLine: "Tap the letter to keep reading",
-      next: "Continue", reply: "Send your answer", changed: "I changed my mind 🙂", reread: "Read the letter again", soundOn: "Sound on", soundOff: "Mute" }
+      next: "Continue", wipe: "Wipe the fog off the window", nextPhoto: "Next one", reply: "Send your answer", changed: "I changed my mind 🙂", reread: "Read the letter again", soundOn: "Sound on", soundOff: "Mute" }
   };
   var T = Object.assign({}, UI[L], D.ui || {});
   var root = document.documentElement;
@@ -98,6 +98,13 @@
           s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 2); s.stop(t + .1);
         }
       },
+      wipe: function () {                   // a soft squeak of a finger on wet glass
+        if (!ctx || ctx.currentTime - (this._t || 0) < .09) return; this._t = ctx.currentTime;
+        var t = ctx.currentTime, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        s.buffer = noise(); f.type = "bandpass"; f.frequency.setValueAtTime(1400 + Math.random() * 600, t); f.Q.value = 3;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + .12);
+        s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + .15);
+      },
       pen: function (dur) {                 // a faint pencil stroke while a line is written
         if (!ctx) return; var t = ctx.currentTime, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
         s.buffer = noise(); f.type = "bandpass"; f.frequency.value = 4200; f.Q.value = .8;
@@ -141,7 +148,7 @@
     var lines = (D.letter || []).map(function (t) { var p = el("p", "ln", t); letter.appendChild(p); return p; });
     var sign = el("p", "sign", D.sign ? "— " + D.sign : ""); letter.appendChild(sign);
     paper.appendChild(facets()); paper.appendChild(el("div", "shade")); paper.appendChild(letter); stage.appendChild(paper);
-    var hint = el("p", "hint pulse", T.tapPaper), foot = el("div", "paper-foot"), next = btn("btn solid", T.next, function () { go(1); });
+    var hint = el("p", "hint pulse", T.tapPaper), foot = el("div", "paper-foot"), next = btn("btn solid", T.next, function () { go(cur + 1); });
     add(foot, hint, next);
     add(s, opening, stage, foot);
 
@@ -173,18 +180,89 @@
     paper.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(); } });
   });
 
-  /* 1. one honest question */
+  /* 1. (optional) her photos behind a fogged-up window: she wipes the fog away */
+  if ((D.photos || []).length) screen(function (s) {
+    var P = D.photos, k = -1, win = el("div", "window"), img = el("img"), fog = el("canvas"), cap = el("p", "hand caption"), dots = el("div", "pdots");
+    img.alt = ""; add(win, img, fog);
+    P.forEach(function () { dots.appendChild(el("i")); });
+    var hint = el("p", "hint pulse", T.wipe), nx = btn("btn solid", "", function () { if (k < P.length - 1) load(k + 1); else go(cur + 1); });
+    var foot = el("div", "photo-foot"); add(foot, hint, nx);
+    add(s, el("p", "hand ptitle", D.photosTitle || ""), win, cap, dots, foot);
+    var g = fog.getContext("2d"), cleared = false, down = false, moves = 0;
+    function paintFog() {
+      var r = win.getBoundingClientRect(); fog.width = r.width; fog.height = r.height; g.globalCompositeOperation = "source-over";
+      var gr = g.createLinearGradient(0, 0, 0, r.height); gr.addColorStop(0, "rgb(196,205,222)"); gr.addColorStop(1, "rgb(168,178,198)");
+      g.fillStyle = gr; g.fillRect(0, 0, r.width, r.height);
+      for (var i = 0; i < 60; i++) {           // little beads of water on the fog
+        var x = Math.random() * r.width, y = Math.random() * r.height, rr = 1 + Math.random() * 3;
+        g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill();
+      }
+      g.globalCompositeOperation = "destination-out";
+    }
+    function rub(x, y, big) {
+      var rr = big ? 46 : 30, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(.6, "rgba(0,0,0,.9)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); snd.wipe();
+      if (++moves % 6 === 0 || big) {
+        var d = g.getImageData(0, 0, fog.width, fog.height).data, c = 0, n = 0;
+        for (var i = 3; i < d.length; i += 80) { n++; if (d[i] < 60) c++; }
+        if (c / n > .42) clear();
+      }
+    }
+    function pos(e) { var r = fog.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    fog.addEventListener("pointerdown", function (e) { snd.start(); down = true; fog.setPointerCapture(e.pointerId); var p = pos(e); rub(p[0], p[1], true); });
+    fog.addEventListener("pointermove", function (e) { if (down && !cleared) { var p = pos(e); rub(p[0], p[1]); } });
+    fog.addEventListener("pointerup", function () { down = false; });
+    function clear() {
+      if (cleared) return; cleared = true; win.classList.add("clear"); hint.style.display = "none";
+      // the caption and button text change only now, so nothing of the next photo shows early
+      cap.textContent = P[k].caption || ""; nx.textContent = k < P.length - 1 ? T.nextPhoto : T.next;
+      setTimeout(function () { cap.classList.add("in"); nx.classList.add("show"); }, reduce ? 50 : 700);
+    }
+    function load(i) {
+      // cover first, then swap: the fog must be fully back (no fade-in) before the next photo is set,
+      // otherwise the new photo would flash uncovered for a moment
+      k = i; cleared = false; moves = 0; cap.classList.remove("in"); nx.classList.remove("show");
+      img.style.visibility = "hidden"; win.classList.add("swap"); win.classList.remove("clear"); paintFog();
+      void fog.offsetWidth; img.src = P[i].src; img.style.visibility = "";
+      requestAnimationFrame(function () { requestAnimationFrame(function () { win.classList.remove("swap"); }); });
+      dots.querySelectorAll("i").forEach(function (d, z) { d.classList.toggle("on", z <= i); });
+      hint.style.display = "";
+    }
+    s._start = function () { if (k < 0) load(0); };
+  }, function () { screens[cur]._start(); });
+
+  /* one honest question */
   screen(function (s) {
     var ch = el("div", "choices");
-    add(ch, btn("btn solid", D.yes, function () { end(true); }), btn("btn ghost", D.notYet, function () { end(false); }));
+    // "not yet" runs away from the finger 3 times; the 4th time it gives up, looks sad, and can be pressed
+    var no = btn("btn ghost runaway", D.notYet, function () { if (dodges >= 3) end(false); }), dodges = 0;
+    function dodge(e) {
+      if (dodges >= 3) return;
+      if (e) e.preventDefault();
+      dodges++;
+      var r = no.getBoundingClientRect(), W = innerWidth, H = innerHeight, x, y, tries = 0;
+      do {   // somewhere else on the screen, away from where the finger is
+        x = 20 + Math.random() * (W - r.width - 40); y = 90 + Math.random() * (H - r.height - 180); tries++;
+      } while (tries < 20 && Math.abs(x - r.left) < r.width && Math.abs(y - r.top) < 120);
+      var base = no._base || (no._base = { l: r.left - (no._dx || 0), t: r.top - (no._dy || 0) });
+      no._dx = x - base.l; no._dy = y - base.t;
+      no.style.transform = "translate(" + no._dx + "px," + no._dy + "px) rotate(" + (Math.random() * 16 - 8) + "deg)";
+      if (dodges === 3) setTimeout(function () {   // gives up: back in place, sad
+        no.classList.add("sad"); no._dx = no._dy = 0; no.style.transform = "";
+        no.textContent = D.notYet + " 😔";
+      }, 900);
+    }
+    no.addEventListener("pointerdown", dodge);
+    no.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") dodge(); });
+    add(ch, btn("btn solid", D.yes, function () { end(true); }), no);
     add(s, el("h1", "hand question", D.question), ch);
   });
 
-  /* 2. the ending: the sky clears, or the rain softens and he waits */
-  var answer = true;
-  function end(yes) { answer = yes; go(2); }
+  /* the ending: the sky clears, or the rain softens and he waits */
+  var answer = true, endAt = screens.length;   // the ending is the next screen built
+  function end(yes) { answer = yes; go(endAt); }
   screen(function (s) { s._box = el("div"); s.appendChild(s._box); }, function () {
-    var s = screens[2], note = el("div", "note rise");
+    var s = screens[endAt], note = el("div", "note rise");
     s._box.innerHTML = "";
     if (answer) {
       document.body.classList.remove("soft"); document.body.classList.add("clear"); setRain(0);
@@ -192,7 +270,7 @@
     } else {
       document.body.classList.add("soft"); setRain(.35);
       add(note, el("span", "flower", "🤍"), el("p", "hand", D.notYetMsg), wa(D.replyNotYet),
-        el("br"), btn("link", T.changed, function () { answer = true; screens[2].classList.remove("on"); cur = -1; go(2); }));
+        el("br"), btn("link", T.changed, function () { answer = true; screens[endAt].classList.remove("on"); cur = -1; go(endAt); }));
     }
     add(note, el("br"), btn("link", T.reread, function () { location.href = location.pathname; }));
     s._box.appendChild(note);

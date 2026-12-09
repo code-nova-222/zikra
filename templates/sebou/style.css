@@ -98,3 +98,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.25s!important;transition-delay:0s!important}
 }
 .bigname{margin-bottom:8px}
+
+/* ===== looks: [data-look] on <html> (data.js look, or ?look=). sky | mint | sailor | blush | lilac | peach ===== */
+[data-look=mint],[data-look=mint] body{--c1:#7FCDB4;--c2:#D3F0E6;--c3:#EEF9F5;--deep:#2E8A6E;--ink:#2C4A40;--muted:#6E8C82;--mint:#BFE6F5}
+[data-look=sailor],[data-look=sailor] body{--c1:#4C78B8;--c2:#C9D8EE;--c3:#EDF2FA;--deep:#1F3F73;--ink:#22304A;--muted:#63708A;--brass:#D2A54A}
+[data-look=blush],[data-look=blush] body{--c1:#F2A7BC;--c2:#FBDDE5;--c3:#FDF0F3;--deep:#B0506E;--ink:#5A3442;--muted:#93707C;--mint:#F7C9D6}
+[data-look=lilac],[data-look=lilac] body{--c1:#B9A2E8;--c2:#E6DCFA;--c3:#F4EFFD;--deep:#6E4FB0;--ink:#3E3458;--muted:#7E7398;--mint:#D6C6FF}
+[data-look=peach],[data-look=peach] body{--c1:#F5B48A;--c2:#FCE0CC;--c3:#FEF2E8;--deep:#C0683A;--ink:#5A3B2A;--muted:#94766A;--mint:#FFD3B8}

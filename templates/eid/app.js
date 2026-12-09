@@ -57,13 +57,13 @@
     var sc = document.getElementById("scene");
     add(sc, el("div", "sun"));
     var m = el("div", "mosque");
-    m.innerHTML = '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice"><g fill="#2BB39A" opacity=".35"><path d="M0 150 V110 Q30 96 60 110 V150Z M330 150 V104 Q365 88 400 104 V150Z"/></g>' +
-      '<g fill="#1D8A76"><path d="M120 150 V100 H140 V92 Q200 30 260 92 V100 H280 V150Z"/><path d="M196 44 V30 h8 V44Z"/><circle cx="200" cy="26" r="5" fill="#E7A93B"/>' +
+    m.innerHTML = '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice"><g style="fill:var(--mint)" opacity=".35"><path d="M0 150 V110 Q30 96 60 110 V150Z M330 150 V104 Q365 88 400 104 V150Z"/></g>' +
+      '<g style="fill:color-mix(in srgb,var(--mint) 70%,#000)"><path d="M120 150 V100 H140 V92 Q200 30 260 92 V100 H280 V150Z"/><path d="M196 44 V30 h8 V44Z"/><circle cx="200" cy="26" r="5" style="fill:var(--gold)"/>' +
       '<path d="M90 150 V60 h6 V36 Q100 22 104 36 V60 h6 V150Z M290 150 V60 h6 V36 Q300 22 304 36 V60 h6 V150Z"/></g>' +
       '<g fill="#FFF0D3" opacity=".7"><path d="M188 120 a12 12 0 0 1 24 0 v30 h-24z M150 118 a8 8 0 0 1 16 0 v14 h-16z M234 118 a8 8 0 0 1 16 0 v14 h-16z"/></g></svg>';
     sc.appendChild(m);
-    var shapes = ['<svg viewBox="0 0 26 60"><line x1="13" y1="0" x2="13" y2="30" stroke="#B67E1F" stroke-width="1"/><path d="M20 32 a12 12 0 1 0 0 22 a9 9 0 1 1 0 -22z" fill="#E7A93B"/></svg>',
-      '<svg viewBox="0 0 26 60"><line x1="13" y1="0" x2="13" y2="34" stroke="#B67E1F" stroke-width="1"/><path d="M13 34 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#FFD873" stroke="#B67E1F" stroke-width=".8"/></svg>'];
+    var shapes = ['<svg viewBox="0 0 26 60"><line x1="13" y1="0" x2="13" y2="30" stroke="#B67E1F" stroke-width="1"/><path d="M20 32 a12 12 0 1 0 0 22 a9 9 0 1 1 0 -22z" style="fill:var(--gold)"/></svg>',
+      '<svg viewBox="0 0 26 60"><line x1="13" y1="0" x2="13" y2="34" stroke="#B67E1F" stroke-width="1"/><path d="M13 34 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" style="fill:var(--gold2)" stroke="#B67E1F" stroke-width=".8"/></svg>'];
     for (var i = 0; i < 7; i++) { var h = el("div", "hang"); h.innerHTML = shapes[i % 2]; h.style.left = (6 + i * 14) + "%"; h.style.transform = "scale(" + (.8 + (i % 3) * .15) + ")"; h.style.animationDelay = (-i * .5) + "s"; h.firstChild.style.height = (40 + (i % 3) * 18) + "px"; sc.appendChild(h); }
   })();
 
@@ -130,11 +130,34 @@
       c.style.left = (50 + Math.cos(a) * r) + "%"; c.style.top = (50 + Math.sin(a) * r) + "%"; c.setAttribute("aria-label", "🍪 " + (k + 1));
       plate.appendChild(c);
     });
-    add(next, btn("btn gold", T.toEidiya, function () { go(2); }));
+    add(next, btn("btn gold", L === "ar" ? "يلا نلعب 🎮" : "Let's play 🎮", function () { go(2); }));
     add(s, el("h2", "h", T.kahkT), el("p", "muted", T.kahkSub), plate, wb, next);
   });
 
-  /* 2. the eidiya envelope */
+  /* 2. a game: watch the Eid things light up, then touch them in the same order (3 rounds) */
+  screen("", function (s) {
+    var ITEMS = ["🎈", "🍪", "🎁", "🐑"], pads = el("div", "simon"), msg = el("p", "greet"), seq = [], step = 0, round = 0, ROUNDS = [3, 4, 5], busy = true;
+    var after = el("div", "fade"), startB = btn("btn", L === "ar" ? "ابدأ" : "Start", function () { startB.style.display = "none"; nextRound(); });
+    function knock(f) { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .55, t + .09); env(g, t, .13, .003, .1); o.connect(g); g.connect(S.master); o.start(t); o.stop(t + .15); }
+    var P = ITEMS.map(function (it, k) {
+      var b = btn("pad", it, function () {
+        if (busy) return; flash(k); knock(500);
+        if (k !== seq[step]) { busy = true; msg.textContent = L === "ar" ? "لأ، نتفرج تاني 👀" : "Oops, watch again 👀"; setTimeout(function () { play(); }, 900); return; }
+        if (++step === seq.length) { busy = true; round++;
+          if (round === ROUNDS.length) { msg.textContent = L === "ar" ? "ذاكرة حديد! 🧠🎉" : "Memory of steel! 🧠🎉"; sfx.yay(); after.classList.add("in"); }
+          else { msg.textContent = L === "ar" ? "برافو! الجولة اللي بعدها" : "Nice! Next round"; setTimeout(nextRound, 900); } }
+      });
+      pads.appendChild(b); return b;
+    });
+    function flash(k) { var b = P[k]; b.classList.remove("lit"); void b.offsetWidth; b.classList.add("lit"); }
+    function nextRound() { seq = []; for (var i = 0; i < ROUNDS[round]; i++) seq.push(Math.floor(Math.random() * 4)); play(); }
+    function play() { busy = true; step = 0; msg.textContent = L === "ar" ? "اتفرج كويس…" : "Watch…"; seq.forEach(function (k, j) { setTimeout(function () { flash(k); knock(350); }, 500 + j * 650); });
+      setTimeout(function () { busy = false; msg.textContent = L === "ar" ? "دورك! (" + (round + 1) + "/" + ROUNDS.length + ")" : "Your turn! (" + (round + 1) + "/" + ROUNDS.length + ")"; }, 500 + seq.length * 650); }
+    add(after, btn("btn gold", T.toEidiya, function () { go(3); }));
+    add(s, el("p", "greet", L === "ar" ? "لعبة العيد: افتكر الترتيب" : "Eid game: remember the order"), pads, msg, startB, after);
+  });
+
+  /* 3. the eidiya envelope */
   screen("scroll", function (s) {
     var E = D.eidiya || {}, env = el("div", "env"), bills = el("div", "bills");
     for (var i = 0; i < 5; i++) bills.appendChild(el("div", "bill", T.tag));

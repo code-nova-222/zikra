@@ -2,6 +2,7 @@
 // Thanaweya results: scratch the result slip -> the future name badge flips -> sticky-note wishes and the reward.
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "notebook",              // notebook | kraft | mint | lilac  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "مبروك النجاح يا آدم 🎉",
   sounds: true,                    // soft effects: scratch, counter ticks, stamp (no music). false = silent

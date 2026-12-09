@@ -1,0 +1,67 @@
+/* Just because: "The jar" */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);font-size:17px;line-height:1.7;overflow:hidden;-webkit-font-smoothing:antialiased;background:var(--bg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+#app{position:fixed;inset:0;z-index:2}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px 40px;text-align:center;overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.screen.on{opacity:1;visibility:visible;transition:opacity .7s .1s,visibility 0s}
+.screen.scroll{justify-content:flex-start;overflow-y:auto;overflow-x:hidden}
+.screen.scroll>*{flex-shrink:0}
+.h{font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:1.4}
+.sub{color:var(--muted)}
+.btn{display:inline-block;margin-top:18px;padding:12px 30px;border-radius:999px;font-weight:700;color:var(--on,#fff);background:var(--accent);text-decoration:none;
+  box-shadow:0 12px 24px -12px var(--accent);transition:transform .12s,filter .2s,opacity .4s}
+.btn:active{transform:scale(.96)}
+@media (hover:hover){.btn:hover{filter:brightness(1.07)}}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.hint{margin-top:14px;color:var(--muted);font-size:.92rem;animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.fade{opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s;pointer-events:none}
+.fade.in{opacity:1;transform:none;pointer-events:auto}
+.sound{position:fixed;top:14px;inset-inline-end:14px;z-index:30;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sound svg{width:22px;height:22px}
+.pic{display:grid;place-items:center;overflow:hidden;font-size:2.6rem;background:var(--card)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.count{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;direction:ltr}
+.count div{min-width:60px;padding:8px 4px;border-radius:14px;background:var(--card);box-shadow:0 6px 16px -10px rgba(0,0,0,.3)}
+.count b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.2}
+.count small{font-size:.72rem;color:var(--muted)}
+.today{font-weight:700}
+.rsvp{width:100%;max-width:330px;margin:16px auto 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.inp{width:100%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-align:center;outline:none}
+.inp:focus{border-color:var(--accent)}.inp.err{border-color:#E0503F;animation:no .3s}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lbl{font-size:.85rem;color:var(--muted);margin-top:6px}
+.stepper{display:flex;align-items:center;gap:16px}
+.stepper .st{width:40px;height:40px;border-radius:50%;background:var(--card);font-size:1.3rem;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line)}
+.stepper b{min-width:30px;font-size:1.3rem}
+.place{font-weight:700;margin-top:6px}
+.when{color:var(--muted)}
+:root{--bg:#FFF7EC;--ink:#4A3428;--muted:#9A8070;--accent:#E85A7A;--card:#FFFFFF;--line:#F1DDCB;--display:"Mirza","Tajawal",serif;--body:"Tajawal",sans-serif}
+body{background:radial-gradient(circle at 20% 10%,#FFE3EA 0 120px,transparent 121px),radial-gradient(circle at 90% 80%,#E3F3FF 0 160px,transparent 161px),var(--bg)}
+.h{font-size:2rem}.h.big{font-size:2.3rem;color:var(--accent)}
+.screen.scroll{padding-top:60px}
+.jar{position:relative;width:190px;height:240px;margin-top:38px;border-radius:40px 40px 48px 48px;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(220,240,255,.45) 40%,rgba(255,255,255,.7));
+  box-shadow:inset 0 0 0 3px rgba(160,200,230,.8),0 20px 30px -18px rgba(80,60,40,.5);transform-origin:50% 90%}
+.jar .lid{position:absolute;top:-22px;left:22px;right:22px;height:30px;border-radius:10px;background:linear-gradient(#D9A066,#B07A44);box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
+.jar .label{position:absolute;left:24px;right:24px;top:42%;padding:6px 4px;border-radius:8px;background:#FFF3DC;font-family:var(--display);font-size:1.15rem;box-shadow:0 2px 6px rgba(0,0,0,.1);z-index:2}
+.inside{position:absolute;inset:16px 10px 10px}
+.inside i{position:absolute;left:var(--x);top:var(--y);width:34px;height:20px;border-radius:4px;background:var(--c);transform:rotate(var(--r));box-shadow:0 2px 3px rgba(0,0,0,.12);transition:transform .5s,opacity .4s}
+.inside i.gone{transform:translateY(-200px) rotate(200deg);opacity:0}
+.jar.shaking{animation:shake .6s}
+@keyframes shake{15%{transform:rotate(-10deg)}35%{transform:rotate(9deg)}55%{transform:rotate(-7deg)}75%{transform:rotate(5deg)}}
+.cnt{color:var(--muted);margin-top:8px;direction:ltr}
+.out{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin-top:8px}
+.note{background:var(--c);border-radius:6px;padding:12px 16px;text-align:start;box-shadow:0 8px 16px -12px rgba(80,60,40,.6);animation:unf .6s cubic-bezier(.3,1.4,.5,1);transform-origin:top}
+.note small{color:var(--muted)}.note p{font-family:var(--display);font-size:1.25rem;line-height:1.5}
+@keyframes unf{from{transform:scaleY(.1) rotate(8deg);opacity:0}}
+.bigheart{width:220px;margin:16px 0 4px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .2s}
+.bigheart svg{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 14px 20px rgba(232,90,122,.3))}
+.bigheart.full{animation:beat 1s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.15)}30%{transform:scale(1.05)}45%{transform:scale(1.15)}}

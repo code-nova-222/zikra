@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef } from "react";
 import config from "../config.js";
-import { TPL } from "../i18n.js";
+import { IDEAS } from "../i18n.js";
 import { prefersReducedMotion, useLang } from "../lang.jsx";
 import PhoneFrame from "./PhoneFrame.jsx";
 
@@ -20,7 +20,7 @@ function Words({ text, base }) {
 }
 
 export default function Hero() {
-  const { lang, t, cur, tname } = useLang();
+  const { lang, t, cur } = useLang();
   const hero = useRef(null);
 
   // Mouse parallax (desktop with hover only, and not for reduced motion).
@@ -45,7 +45,7 @@ export default function Hero() {
       <div className="wrap hero-grid">
         <div className="hero-text">
           {/* key={lang}: re-run the word animation when the language changes */}
-          <h1 key={lang}><Words text={t("h1a")} base={0} /> <Words text={t("h1b")} base={3} /></h1>
+          <h1 key={lang}><Words text={t("h1a")} base={0} /> <Words text={t("h1b")} base={t("h1a").trim().split(/\s+/).length} /></h1>
           <p className="lead">{t("hero_lead")}</p>
           <div className="cta">
             <a className="btn" href="#order">{t("cta_order")}</a>
@@ -65,9 +65,7 @@ export default function Hero() {
       <div className="marquee" aria-hidden="true">
         <div className="track">
           {[0, 1].map((copy) =>
-            config.templates.map((tp) => (
-              <span className="occ" key={`${copy}-${tp.id}`}><i>{TPL[tp.id].e}</i>{tname(tp.id)}</span>
-            ))
+            IDEAS[lang].map((idea) => <span className="occ" key={`${copy}-${idea}`}>{idea}</span>)
           )}
         </div>
       </div>

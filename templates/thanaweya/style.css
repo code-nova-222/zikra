@@ -83,3 +83,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.25s!important;transition-delay:0s!important}
 }
+
+/* ===== looks: [data-look] on <html> (data.js look, or ?look=). notebook | kraft | mint | lilac ===== */
+[data-look=kraft],[data-look=kraft] body{--paper:#E9D8B8;--line:#CDB58C;--margin:#B5543C;--ink:#3A2A1A;--muted:#6E5A44;--blue:#2A4A7A;--hi:#FFE08A}
+[data-look=mint],[data-look=mint] body{--paper:#F2FAF6;--line:#BFE3D3;--margin:#6CB59A;--ink:#1E3A33;--muted:#587A70;--blue:#1F7A63}
+[data-look=lilac],[data-look=lilac] body{--paper:#F7F3FD;--line:#D9CCF2;--margin:#C58FD9;--ink:#2E2450;--muted:#6B6290;--blue:#5B3FB0}

@@ -2,6 +2,7 @@
 // Eid: pull down the Eid banner -> eat the kahk, each bite a wish -> shake the eidiya envelope.
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "mint",                  // mint | sunny | rose | lavender  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "عيد سعيد 🎉",
   sounds: true,                    // soft effects: banner, crunch, coins (no music). false = silent

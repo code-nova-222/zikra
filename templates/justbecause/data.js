@@ -3,6 +3,7 @@
 // Photos: put them in this folder and write photo:"photo1.jpg". Leave photo empty to show the emoji.
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "pastel",                // pastel | sunset | ocean  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "من غير مناسبة 💛",
   sounds: true,                    // soft effects: peel, pop, paper, tear (no music). false = silent

@@ -78,3 +78,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.3s!important;transition-delay:0s!important}
 }
+
+/* ===== looks: [data-look] on <html> (data.js look, or ?look=). night | wine | forest | dusk ===== */
+[data-look=wine],[data-look=wine] body{--night:#24070F;--muted:#CFA3AE;--gold:#E8B98B;--gold2:#F6D9BB;--rose:#F08AA0}
+[data-look=forest],[data-look=forest] body{--night:#07201A;--muted:#9FC2B5;--gold:#E3CB8B;--gold2:#F3E5BC;--rose:#F2B5A0}
+[data-look=dusk],[data-look=dusk] body{--night:#1E1235;--muted:#B9A8D9;--gold:#F2C6A0;--gold2:#FBE2CC;--rose:#F49AC1}

@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 .spot{position:absolute;left:50%;top:-10%;width:140%;height:120%;margin-left:-70%;background:conic-gradient(from 168deg at 50% 0%,transparent 0deg,rgba(248,218,130,.22) 12deg,rgba(248,218,130,.22) 12deg,transparent 24deg);
   filter:blur(6px);transform-origin:50% 0;animation:sweep 8s ease-in-out infinite}
 @keyframes sweep{50%{transform:rotate(4deg)}}
-.curtain{position:absolute;top:0;bottom:0;width:15%;background:repeating-linear-gradient(90deg,#7A1F2B 0 14px,#5E1520 14px 26px);box-shadow:inset -10px 0 20px rgba(0,0,0,.4)}
+.curtain{position:absolute;top:0;bottom:0;width:15%;background:repeating-linear-gradient(90deg,var(--cur1,#7A1F2B) 0 14px,var(--cur2,#5E1520) 14px 26px);box-shadow:inset -10px 0 20px rgba(0,0,0,.4)}
 .curtain.l{left:0;border-bottom-right-radius:60% 20%}.curtain.r{right:0;transform:scaleX(-1);border-bottom-right-radius:60% 20%}
 
 #app{position:fixed;inset:0;z-index:2}
@@ -95,3 +95,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 }
 .scroll.thud{animation:thud .3s}
 @keyframes thud{40%{transform:translateY(3px) scale(.99)}}
+
+/* ===== looks: [data-look] on <html> (data.js look, or ?look=). navy | maroon | emerald | black ===== */
+[data-look=maroon],[data-look=maroon] body{--navy:#3A0E1A;--navy2:#5C1A2B;--muted:#D1A9B0}
+[data-look=emerald],[data-look=emerald] body{--navy:#0C2E26;--navy2:#164A3D;--muted:#A3C4B8}
+[data-look=black],[data-look=black] body{--navy:#121212;--navy2:#2A2A2A;--muted:#B5B5B5;--gold:#D9B25A;--gold2:#F2D791}
+[data-look=maroon]{--cur1:#1F2F5C;--cur2:#16234A}
+[data-look=emerald]{--cur1:#7A5A1F;--cur2:#5E4416}
+[data-look=black]{--cur1:#8A6A2A;--cur2:#6E5220}

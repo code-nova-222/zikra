@@ -2,6 +2,7 @@
 // Birthday: a dark room and a light switch -> SURPRISE -> blow out the candles -> pop the wish balloons -> pull the gift ribbon.
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "party",                 // party | tropical | candy | noir | champagne | velvet  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "عيد ميلاد سارة 🎂",
   sounds: true,                    // effects: switch, party popper, puffs, balloon pops (no music). false = silent

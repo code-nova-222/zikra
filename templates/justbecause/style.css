@@ -98,3 +98,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.25s!important;transition-delay:0s!important}
 }
+
+/* ===== looks: [data-look] on <html> (data.js look, or ?look=). pastel | sunset | ocean ===== */
+[data-look=sunset],[data-look=sunset] body{--paper:#FFF0E5;--ink:#4A2A2A;--muted:#8E6E6A;--pink:#FFB199;--mint:#FFD3A5;--butter:#FFC2A8;--lilac:#F7A8C4;--sky:#FFC9A8;--hot:#FF5E5B}
+[data-look=ocean],[data-look=ocean] body{--paper:#EEF8FB;--ink:#1F3A4D;--muted:#5E7D8E;--pink:#A8D8EA;--mint:#B6E8D3;--butter:#BFE6FF;--lilac:#C3D7FF;--sky:#8EC5F0;--hot:#1E88E5}

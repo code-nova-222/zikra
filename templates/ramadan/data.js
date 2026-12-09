@@ -2,6 +2,7 @@
 // Ramadan: light the fanous -> fire the iftar cannon at maghrib -> the iftar invitation.
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "night",                 // night | teal | plum | royal  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "رمضان كريم 🌙",
   sounds: true,                    // soft effects: lantern chime, the iftar cannon (no music). false = silent

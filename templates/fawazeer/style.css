@@ -1,0 +1,102 @@
+/* Ramadan: "Fawazeer" */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);font-size:17px;line-height:1.7;overflow:hidden;-webkit-font-smoothing:antialiased;background:var(--bg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+#app{position:fixed;inset:0;z-index:2}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px 40px;text-align:center;overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.screen.on{opacity:1;visibility:visible;transition:opacity .7s .1s,visibility 0s}
+.screen.scroll{justify-content:flex-start;overflow-y:auto;overflow-x:hidden}
+.screen.scroll>*{flex-shrink:0}
+.h{font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:1.4}
+.sub{color:var(--muted)}
+.btn{display:inline-block;margin-top:18px;padding:12px 30px;border-radius:999px;font-weight:700;color:var(--on,#fff);background:var(--accent);text-decoration:none;
+  box-shadow:0 12px 24px -12px var(--accent);transition:transform .12s,filter .2s,opacity .4s}
+.btn:active{transform:scale(.96)}
+@media (hover:hover){.btn:hover{filter:brightness(1.07)}}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.hint{margin-top:14px;color:var(--muted);font-size:.92rem;animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.fade{opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s;pointer-events:none}
+.fade.in{opacity:1;transform:none;pointer-events:auto}
+.sound{position:fixed;top:14px;inset-inline-end:14px;z-index:30;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sound svg{width:22px;height:22px}
+.pic{display:grid;place-items:center;overflow:hidden;font-size:2.6rem;background:var(--card)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.count{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;direction:ltr}
+.count div{min-width:60px;padding:8px 4px;border-radius:14px;background:var(--card);box-shadow:0 6px 16px -10px rgba(0,0,0,.3)}
+.count b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.2}
+.count small{font-size:.72rem;color:var(--muted)}
+.today{font-weight:700}
+.rsvp{width:100%;max-width:330px;margin:16px auto 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.inp{width:100%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-align:center;outline:none}
+.inp:focus{border-color:var(--accent)}.inp.err{border-color:#E0503F;animation:no .3s}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lbl{font-size:.85rem;color:var(--muted);margin-top:6px}
+.stepper{display:flex;align-items:center;gap:16px}
+.stepper .st{width:40px;height:40px;border-radius:50%;background:var(--card);font-size:1.3rem;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line)}
+.stepper b{min-width:30px;font-size:1.3rem}
+.place{font-weight:700;margin-top:6px}
+.when{color:var(--muted)}
+:root{--bg:#0F1640;--ink:#FFF6E0;--muted:#B8BCE0;--accent:#F0C04A;--on:#2A1A00;--card:rgba(255,246,224,.08);--line:rgba(240,192,74,.4);--display:"Reem Kufi","Tajawal",sans-serif;--body:"Tajawal",sans-serif}
+body{background:radial-gradient(90% 50% at 50% 0%,#28307A,transparent 70%),linear-gradient(#0F1640,#1C1446 70%,#2A1640)}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.h,.big{color:var(--accent)}
+.big{font-family:var(--display);font-size:clamp(2rem,9vw,2.8rem);line-height:1.3}
+.hunt{padding:0;touch-action:none}
+.sky{position:absolute;inset:0}
+.moon{position:absolute;width:56px;height:56px;margin:-28px;filter:drop-shadow(0 0 12px rgba(255,226,154,.8))}
+.moon svg{display:block;width:100%}
+.moon.help{animation:helpm 1.2s ease-in-out infinite}
+@keyframes helpm{50%{filter:drop-shadow(0 0 30px #FFE29A);transform:scale(1.2)}}
+.dark{position:absolute;inset:0;pointer-events:none;--x:50%;--y:120%;background:radial-gradient(circle 80px at var(--x) var(--y),transparent 0 55%,rgba(5,8,28,.97) 100%);transition:opacity 1.2s}
+.got .dark{opacity:0}
+.got .moon{transition:all 1.2s cubic-bezier(.3,1.2,.4,1);left:50%!important;top:24%!important;transform:scale(2.2)}
+.huntHint{position:absolute;bottom:8%;left:0;right:0;z-index:2}
+.got .huntHint{display:none}
+.found{position:relative;z-index:2;margin-top:24vh}
+.found .k{color:var(--muted)}
+.lamps{display:flex;gap:18px;margin:10px 0 6px}
+.lamp{width:34px;height:52px;border-radius:12px 12px 8px 8px;background:#2D2F5E;box-shadow:inset 0 0 0 2px var(--line);position:relative;transition:all .6s}
+.lamp::before{content:"";position:absolute;left:50%;top:-10px;width:14px;height:10px;margin-left:-7px;background:var(--accent);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.lamp.on{background:radial-gradient(circle at 50% 55%,#FFF3C4,#F0C04A 60%,#C27A1A);box-shadow:0 0 24px 6px rgba(240,192,74,.6)}
+.rcard{width:100%;max-width:360px;background:var(--card);border-radius:20px;padding:16px;box-shadow:inset 0 0 0 1px var(--line);margin-top:10px}
+.rcard small{color:var(--accent)}
+.q{font-family:var(--display);font-size:1.3rem;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);transition:background .3s}
+.opt.right{background:#2E8B7A;box-shadow:none}
+.opt.wrong{animation:no .4s;background:rgba(200,85,61,.35)}
+.say{min-height:1.8em;margin-top:10px;color:var(--accent);font-weight:700}
+.street{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(80vw,300px);padding:16px;margin-top:10px;border-radius:12px 12px 0 0;background:linear-gradient(#5A3E6E,#3E2A52);box-shadow:inset 0 0 0 3px #2A1C38}
+.win{aspect-ratio:3/4;border-radius:40% 40% 6px 6px;background:#1A1430;display:grid;place-items:center;font-size:1.4rem;box-shadow:inset 0 0 0 3px #2A1C38;transition:background .5s,box-shadow .5s}
+.win i{font-style:normal;opacity:.35;transition:opacity .4s}
+.win.on{background:radial-gradient(#FFE9A8,#F0B44A);box-shadow:0 0 18px rgba(255,210,110,.7)}
+.win.on i{opacity:1;animation:wake .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wake{from{transform:scale(.3)}}
+.drum{margin-top:18px;width:120px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;color:var(--accent)}
+.drum svg{width:100%}
+.drum.hit svg{animation:hitd .2s}
+@keyframes hitd{50%{transform:scale(.92,.86)}}
+.line{font-family:var(--display);font-size:1.2rem;margin-top:8px}
+.wheelw{position:relative;width:min(76vw,290px);aspect-ratio:1;margin:16px 0 6px}
+.wheel{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 8px #F0C04A,0 0 0 12px #8A5A1A,0 20px 40px rgba(0,0,0,.5);transition:transform 4s cubic-bezier(.15,.85,.2,1)}
+.wl{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;line-height:40px;font-size:1.6rem;text-align:center}
+.pin{position:absolute;left:50%;top:-14px;width:0;height:0;margin-left:-14px;border:14px solid transparent;border-top:26px solid #fff;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5));z-index:2}
+.deed{font-family:var(--display);font-size:1.25rem;min-height:2.4em;max-width:330px;opacity:0;transition:opacity .5s}
+.deed.in{opacity:1}
+.end{padding-top:60px}
+.bigmoon{width:90px;display:block;filter:drop-shadow(0 0 24px rgba(255,226,154,.7))}
+.bigmoon svg{display:block;width:100%}
+.from{color:var(--muted);margin-top:6px}
+.inv{width:100%;max-width:360px;margin-top:20px;padding:16px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.inv h3{font-family:var(--display);font-size:1.3rem;color:var(--accent)}
+.inp{color:var(--ink)}.inp::placeholder{color:var(--muted)}
+.sound{background:rgba(255,255,255,.12);color:var(--ink)}

@@ -43,8 +43,17 @@ function useCurrentSection() {
 export default function Header() {
   const { t, toggle } = useLang();
   const [current, setCurrent] = useCurrentSection();
+  const [open, setOpen] = useState(false);   // the mobile menu
+  const bar = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => { if (e.type === "keydown" ? e.key === "Escape" : !bar.current.contains(e.target)) setOpen(false); };
+    addEventListener("keydown", close); addEventListener("pointerdown", close);
+    return () => { removeEventListener("keydown", close); removeEventListener("pointerdown", close); };
+  }, [open]);
+  const go = (id) => { setCurrent(id); setOpen(false); };
   return (
-    <header className="top">
+    <header className="top" ref={bar}>
       <div className="wrap">
         <a className="logo" href="#" onClick={() => setCurrent("")}><span className="mark">✦</span><span>{t("brand")}</span></a>
         <nav className="nav">
@@ -54,8 +63,16 @@ export default function Header() {
           ))}
           <a className={current === "order" ? "pill on" : "pill"} href="#order" onClick={() => setCurrent("order")}>{t("nav_order")}</a>
           <button className="lang" type="button" aria-label="Switch language" onClick={toggle}>{t("langBtn")}</button>
+          <button className={open ? "burger x" : "burger"} type="button" aria-label="Menu" aria-expanded={open} aria-controls="mnav"
+                  onClick={() => setOpen(!open)}><i /><i /><i /></button>
         </nav>
       </div>
+      <nav id="mnav" className={open ? "mnav open" : "mnav"} aria-hidden={!open}>
+        {LINKS.map(([id, key]) => (
+          <a key={id} href={`#${id}`} tabIndex={open ? 0 : -1} className={current === id ? "on" : undefined}
+             aria-current={current === id ? "location" : undefined} onClick={() => go(id)}>{t(key)}</a>
+        ))}
+      </nav>
     </header>
   );
 }

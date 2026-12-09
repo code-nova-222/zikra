@@ -19,7 +19,8 @@
   function btn(cls, txt, fn) { var b = el("button", cls, txt); b.type = "button"; b.onclick = fn; return b; }
   function num(n) { return L === "ar" ? Number(n).toLocaleString("ar-EG", { useGrouping: false }) : String(n); }
   function center(n) { var r = n.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
-  var COLORS = ["#FF5DA2", "#FF9F43", "#FFD93D", "#2BD9C8", "#8B5CF6", "#4DA3FF"];
+  var CS = getComputedStyle(document.documentElement);   // the balloon and bunting colours follow the look (look.js)
+  var COLORS = ["--pink", "--orange", "--yellow", "--teal", "--violet"].map(function (v, k) { return CS.getPropertyValue(v).trim() || ["#FF5DA2", "#FF9F43", "#FFD93D", "#2BD9C8", "#8B5CF6"][k]; }).concat(["#4DA3FF"]);
   function balloonSVG(c) {
     return '<svg viewBox="0 0 60 110"><path d="M30 76 C 28 86, 36 92, 30 108" stroke="#2B1745" stroke-width="1.4" fill="none"/>' +
       '<path d="M30 2 C 48 2, 58 18, 58 34 C 58 54, 42 72, 30 74 C 18 72, 2 54, 2 34 C 2 18, 12 2, 30 2 Z" fill="' + c + '" stroke="#2B1745" stroke-width="2.5"/>' +
@@ -90,7 +91,7 @@
   var app = document.getElementById("app"), screens = [], onShow = [], cur = -1;
   function screen(build, show) { var s = el("section", "screen"); app.appendChild(s); build(s); screens.push(s); onShow.push(show || null); }
   function go(i) { if (i === cur || !screens[i]) return; if (cur >= 0) screens[cur].classList.remove("on"); cur = i; screens[i].classList.add("on"); if (onShow[i]) onShow[i](); }
-  function lightsOn() { document.body.classList.add("lit"); document.querySelector('meta[name="theme-color"]').content = "#FF8FB5"; }
+  function lightsOn() { document.body.classList.add("lit"); document.querySelector('meta[name="theme-color"]').content = COLORS[0]; }
 
   /* 0. dark room -> surprise */
   screen(function (s) {

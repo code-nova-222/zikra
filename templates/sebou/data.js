@@ -2,6 +2,7 @@
 // Sebou': knock the mortar 7 times to hear the name -> stamp the baby's footprints -> open the sebou bag and the invitation.
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "sky",                   // sky | mint | sailor | blush | lilac | peach  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "سبوع يوسف 👶",
   sounds: true,                    // soft effects: brass knocks, stamp, rustle (no music). false = silent

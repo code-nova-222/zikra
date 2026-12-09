@@ -1,0 +1,101 @@
+/* Engagement: "The garden" */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);font-size:17px;line-height:1.7;overflow:hidden;-webkit-font-smoothing:antialiased;background:var(--bg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+#app{position:fixed;inset:0;z-index:2}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px 40px;text-align:center;overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.screen.on{opacity:1;visibility:visible;transition:opacity .7s .1s,visibility 0s}
+.screen.scroll{justify-content:flex-start;overflow-y:auto;overflow-x:hidden}
+.screen.scroll>*{flex-shrink:0}
+.h{font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:1.4}
+.sub{color:var(--muted)}
+.btn{display:inline-block;margin-top:18px;padding:12px 30px;border-radius:999px;font-weight:700;color:var(--on,#fff);background:var(--accent);text-decoration:none;
+  box-shadow:0 12px 24px -12px var(--accent);transition:transform .12s,filter .2s,opacity .4s}
+.btn:active{transform:scale(.96)}
+@media (hover:hover){.btn:hover{filter:brightness(1.07)}}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.hint{margin-top:14px;color:var(--muted);font-size:.92rem;animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.fade{opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s;pointer-events:none}
+.fade.in{opacity:1;transform:none;pointer-events:auto}
+.sound{position:fixed;top:14px;inset-inline-end:14px;z-index:30;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sound svg{width:22px;height:22px}
+.pic{display:grid;place-items:center;overflow:hidden;font-size:2.6rem;background:var(--card)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.count{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;direction:ltr}
+.count div{min-width:60px;padding:8px 4px;border-radius:14px;background:var(--card);box-shadow:0 6px 16px -10px rgba(0,0,0,.3)}
+.count b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.2}
+.count small{font-size:.72rem;color:var(--muted)}
+.today{font-weight:700}
+.rsvp{width:100%;max-width:330px;margin:16px auto 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.inp{width:100%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-align:center;outline:none}
+.inp:focus{border-color:var(--accent)}.inp.err{border-color:#E0503F;animation:no .3s}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lbl{font-size:.85rem;color:var(--muted);margin-top:6px}
+.stepper{display:flex;align-items:center;gap:16px}
+.stepper .st{width:40px;height:40px;border-radius:50%;background:var(--card);font-size:1.3rem;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line)}
+.stepper b{min-width:30px;font-size:1.3rem}
+.place{font-weight:700;margin-top:6px}
+.when{color:var(--muted)}
+:root{--bg:#FDF3EC;--ink:#3A2E33;--muted:#8A7479;--accent:#E46A8C;--card:#FFFFFF;--line:#F0D6DC;--green:#4E8A5B;--display:"Marhey","Tajawal",sans-serif;--body:"Tajawal",system-ui,sans-serif}
+[lang=en]{--display:"Fredoka","Tajawal",sans-serif}
+body{background:radial-gradient(120% 60% at 50% 0%,#FFE6EC,transparent 70%),linear-gradient(180deg,#FDF3EC,#F3E7D9)}
+.flies{position:fixed;inset:0;pointer-events:none;z-index:1}
+.flies i{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFE58A;box-shadow:0 0 10px 3px rgba(255,214,90,.6);animation:fly ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translate(0,0);opacity:.2}50%{opacity:1}100%{transform:translate(30px,-40px);opacity:.3}}
+.seedline{font-family:var(--display);font-size:1.2rem;max-width:300px}
+.names{font-family:var(--display);font-size:clamp(2rem,10vw,2.8rem);display:flex;gap:10px;align-items:center;justify-content:center;margin-top:4px}
+.names i{font-style:normal;font-size:.8em}
+.plant{position:relative;width:200px;height:230px;margin-top:6px}
+.stem{position:absolute;inset:0;width:100%;height:100%}
+.leaf{transform-box:fill-box;transform-origin:100% 100%;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.leaf:nth-of-type(odd){transform-origin:0 100%}
+.leaf.on{transform:scale(1)}
+.flowers{position:absolute;inset:0}
+.flower{position:absolute;width:54px;margin:-27px 0 0 -27px;transform:scale(0) rotate(-90deg);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.flower svg{display:block;width:100%}
+.flower.on{transform:scale(1) rotate(0);animation:sway 4s ease-in-out infinite 1s}
+@keyframes sway{50%{transform:rotate(8deg)}}
+.pot{width:150px;margin-top:-10px;position:relative;z-index:2}
+.pot svg{display:block;width:100%}
+.drops{position:relative;width:200px;height:0}
+.drops i{position:absolute;top:-250px;width:5px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#7FB3C9;animation:drop .7s linear forwards}
+@keyframes drop{to{transform:translateY(130px);opacity:0}}
+.can{position:absolute;top:40%;right:-62px;width:108px;z-index:3;touch-action:none;-webkit-user-select:none;user-select:none;transition:transform .3s,opacity .6s;-webkit-touch-callout:none}
+.can svg{display:block;width:100%;pointer-events:none}
+.can svg{transform:scaleX(-1)}
+.can.pour{transform:rotate(-26deg) translateY(10px)}
+.can.away,.grow.away{opacity:0;pointer-events:none}
+.grow{width:180px;height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:14px;transition:opacity .5s}
+.grow i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6FB07A,var(--accent));border-radius:9px}
+.line{font-family:var(--display);font-size:1.2rem;margin-top:6px}
+.vine{position:relative;width:100%;max-width:360px;margin:18px auto 0;display:flex;flex-direction:column;gap:14px;padding:6px 0}
+.vine::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:5px;margin-left:-2.5px;border-radius:5px;background:var(--green);opacity:.5}
+.mem{position:relative;display:flex;flex-direction:column;align-items:center}
+.bud{position:relative;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#A6D8AE,#4E8A5B);box-shadow:0 8px 18px -8px rgba(40,80,50,.6);animation:pulse 2s ease-in-out infinite}
+.bud svg{position:absolute;inset:-8px;width:82px;transform:scale(0) rotate(-120deg);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.mem.open .bud{animation:none;background:transparent;box-shadow:none}
+.mem.open .bud svg{transform:scale(1)}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.mcard{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;text-align:start;width:100%;background:var(--card);border-radius:18px;padding:0 12px;max-height:0;opacity:0;overflow:hidden;
+  box-shadow:0 14px 30px -20px rgba(80,30,50,.5);transition:max-height .7s ease,opacity .6s ease,padding .5s,margin .5s;position:relative;z-index:1}
+.mem.open .mcard{max-height:150px;opacity:1;padding:12px;margin-top:10px}
+.mpic{width:84px;height:84px;border-radius:14px;font-size:2.4rem;background:#FFEFF3}
+.daisy{position:relative;width:260px;height:260px;margin:14px 0 4px}
+.petal{position:absolute;left:50%;top:50%;width:48px;height:112px;margin:-112px 0 0 -24px;transform-origin:50% 100%;transform:rotate(var(--a));border-radius:50% 50% 40% 40%/60% 60% 40% 40%;
+  background:linear-gradient(#fff,#FFF1F4);box-shadow:inset 0 0 0 1.5px #F3D2DA;transition:transform .8s cubic-bezier(.4,-.3,.6,1),opacity .8s}
+.petal.off{transform:rotate(var(--a)) translateY(-120px) rotate(60deg);opacity:0;pointer-events:none}
+.core{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE38A,#F2B33D);box-shadow:0 0 0 4px #fff}
+.said{font-family:var(--display);font-size:1.5rem;min-height:2.6em;color:var(--accent)}
+.said.pulse{animation:said .5s cubic-bezier(.3,1.6,.5,1)}
+.said.big{font-size:2.1rem;animation:said .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes said{from{transform:scale(.5);opacity:0}}
+.party{padding-top:70px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.02em}
+.thanks{margin:20px 0 10px;font-family:var(--display)}

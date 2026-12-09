@@ -5,11 +5,11 @@
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 // This sample is a "get well soon" message.
 window.EVENT = {
+  look: "sage",                  // sage | sunset | ocean | lilac  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "ألف سلامة يا بابا 🌿",
   sounds: true,                    // soft effects: paper, pop, chime (no music). false = silent
   audio: "",                       // optional: "track.mp3" in this folder
-  palette: "sage",                 // "sage" | "sunset" | "ocean" | "lilac"
   accent: "",                      // optional: your own main color, e.g. "#D9534F"
 
   card: {

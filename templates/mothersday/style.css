@@ -77,3 +77,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.3s!important;transition-delay:0s!important}
   #petals{display:none}
 }
+
+/* ===== looks: [data-look] on <html> (data.js look, or ?look=). linen | lavender | peach | sky ===== */
+[data-look=lavender],[data-look=lavender] body{--linen:#F4EFFA;--ink:#3E3350;--muted:#7E7396;--blush:#D9C6F0;--rose:#9A6FCB;--cream:#FCFAFF}
+[data-look=peach],[data-look=peach] body{--linen:#FFF1E8;--ink:#4E3226;--muted:#8F6F60;--blush:#FFC9AE;--rose:#E9774E;--cream:#FFFAF6}
+[data-look=sky],[data-look=sky] body{--linen:#EEF5FB;--ink:#2E3B4E;--muted:#6A7890;--blush:#C6DDF2;--rose:#4E86C2;--cream:#FAFCFF}

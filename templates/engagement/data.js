@@ -3,6 +3,7 @@
 // Photos: put them in this folder and write photo:"photo1.jpg". Leave photo empty to show the emoji.
 // English: set lang:"en", dir:"ltr" and write the texts in English.
 window.EVENT = {
+  look: "rose",                  // rose | lilac | coral | burgundy | emerald | navy  (colours and fonts; ?look= previews another)
   lang: "ar", dir: "rtl",
   title: "خطوبة منى وكريم 💍",
   sounds: true,                    // soft effects: box click, sparkles, swipes (no music). false = silent

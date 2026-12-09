@@ -82,7 +82,7 @@ export function Faq() {
     <section id="faq">
       <div className="wrap">
         <div className="head"><h2>{t("faq_h")}</h2></div>
-        {[1, 2, 3, 4, 5].map((n) => (
+        {[0, 1, 2, 3, 4, 5].map((n) => (
           <details key={n}><summary>{t(`q${n}`)}</summary><p>{t(`a${n}`)}</p></details>
         ))}
       </div>
