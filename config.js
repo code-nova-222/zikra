@@ -2,11 +2,11 @@
 window.ZIKRA = {
   brand: "Zikra",
   whatsapp: "201019288208",      // your WhatsApp number, country code first, no + or spaces
-  instapayLink: "https://ipn.eg/S/yourname/instapay/XXXXXX", // your InstaPay payment link
+  instapayLink: "https://ipn.eg/S/nader.mohamed98/instapay/9asENQ", // your InstaPay payment link
   currency: { en: "EGP", ar: "جنيه" },
   prices: {
-    standard: 150,   // delivered within 48 hours
-    fast: 250        // delivered within 24 hours
+    standard: 200,   // delivered within 48 hours
+    fast: 300        // delivered within 24 hours
   },
   templates: [
     { id: "ramadan", path: "templates/ramadan/index.html" },

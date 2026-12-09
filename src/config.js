@@ -2,7 +2,7 @@
 export default {
   brand: "Zikra",
   whatsapp: "201019288208",      // your WhatsApp number, country code first, no + or spaces
-  instapayLink: "https://ipn.eg/S/yourname/instapay/XXXXXX", // your InstaPay payment link
+  instapayLink: "https://ipn.eg/S/nader.mohamed98/instapay/9asENQ", // your InstaPay payment link
   prices: {
     standard: 200,   // delivered within 2 days
     fast: 300        // delivered within 1 day
